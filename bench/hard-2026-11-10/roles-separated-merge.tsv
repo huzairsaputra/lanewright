@@ -23,12 +23,12 @@ bench-20261112-a-astra-no-3	codex	A	True	True	{"1":["impl","tests"],"2":["impl",
 bench-20261111-a-luna-no-1	codex	A	False	True	{"1":["impl","tests"],"2":["impl","tests"],"3":["impl","tests"],"4":["impl","tests"]}
 bench-20261111-a-luna-no-2	codex	A	True	True	{"1":["impl","tests"],"2":["impl","tests"],"3":["impl","tests"],"4":["impl","tests"]}
 bench-20261112-a-luna-no-3	codex	A	True	True	{"1":["impl","tests"],"2":["impl","tests"],"3":["impl","tests"],"4":["impl","tests"]}
-bench-20261111-a-sol56-no-1	codex	A	True	True	{"1":["impl","tests"],"2":["impl","tests"],"3":["impl","tests"],"4":["impl","tests"]}
+bench-20261114-r-sol56-no-1	codex	A	True	True	{"1":["impl","tests"],"2":["impl","tests"],"3":["impl","tests"],"4":["impl","tests"]}
 bench-20261111-a-sol56-no-2	codex	A	True	True	{"1":["impl","tests"],"2":["impl","tests"],"3":["impl","tests"],"4":["impl","tests"]}
 bench-20261112-a-sol56-no-3	codex	A	True	True	{"1":["impl","tests"],"2":["impl","tests"],"3":["impl","tests"],"4":["impl","tests"]}
 bench-20261111-a-sol61-no-1	codex	A	True	True	{"1":["impl","tests"],"2":["impl","tests"],"3":["impl","tests"],"4":["impl","tests"]}
 bench-20261111-a-sol61-no-2	codex	A	True	True	{"1":["impl","tests"],"2":["impl","tests"],"3":["impl","tests"],"4":["impl","tests"]}
-bench-20261112-a-sol61-no-3	codex	A	True	True	{"1":["impl","tests"],"2":["impl","tests"],"3":["impl","tests"],"4":["impl","tests"]}
+bench-20261114-r-sol61-no-3	codex	A	True	True	{"1":["impl","tests"],"2":["impl","tests"],"3":["impl","tests"],"4":["impl","tests"]}
 bench-20261111-c-astra-lw-1	codex	C	False	True	{"1":["impl","tests"],"2":["impl","tests"],"3":["impl","tests"],"4":["impl","tests"]}
 bench-20261111-c-astra-lw-2	codex	C	False	True	{"1":["impl","tests"],"2":["impl","tests"],"3":["impl","tests"],"4":["impl","tests"]}
 bench-20261112-c-astra-lw-3	codex	C	False	True	{"1":["impl","tests"],"2":["impl","tests"],"3":["impl","tests"],"4":["impl","tests"]}

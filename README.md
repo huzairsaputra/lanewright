@@ -11,7 +11,7 @@ Every role in its own lane, every handoff through a reviewed, CI-gated merge req
 <p align="center"><a href="https://www.agensi.io/r/HUZAIRSAPUTRA?to=/skills/lanewright-sprint-workflow-for-ai-coding-agent-teams"><img src="brand/agensi-badge.svg" height="34" alt="Lanewright: sprint workflow for AI coding agent teams on Agensi"></a></p>
 
 <p align="center">
-  <img src="bench/img/overall-hero.svg" width="880" alt="Lanewright benchmarks, as measured, 73 runs from 6 to 14 Nov 2026. Definition of Done, consistent: in the fair benchmark 6 of 6 runs with the pack met every checked item against 3 of 6 without; in the hard benchmark review verdicts were missing in 10 of 21 runs without the pack and 2 of 21 with it, reports in 10 and 1; in the extra phase no Lanewright run missed its reports against 8 of 8 scrum-kit runs. Hidden acceptance tests, not consistent: the whole hidden suite passed in 3 of 21 runs without the pack and 4 of 21 with it, and in 4 of 8 scrum-kit and 6 of 8 Lanewright runs. Cost per passed item, not consistent: with gpt-5.6-sol it rose from $0.72 to $2.79 with the pack; lower with the pack for 4 of 7 models; scrum-kit cheaper per passed item in 3 of 4 extra-phase settings.">
+  <img src="bench/img/overall-hero.svg" width="880" alt="Lanewright benchmarks, as measured, 73 runs from 6 to 14 Nov 2026. Definition of Done, consistent: in the fair benchmark 6 of 6 runs with the pack met every checked item against 3 of 6 without; in the hard benchmark review verdicts were missing in 9 of 21 runs without the pack and 2 of 21 with it, reports in 9 and 1; in the extra phase no Lanewright run missed its reports against 8 of 8 scrum-kit runs. Hidden acceptance tests, not consistent: the whole hidden suite passed in 3 of 21 runs without the pack and 4 of 21 with it, and in 4 of 8 scrum-kit and 6 of 8 Lanewright runs. Cost per passed item, not consistent: with gpt-5.6-sol it rose from $0.68 to $2.79 with the pack; lower with the pack for 3 of 7 models; scrum-kit cheaper per passed item in 3 of 4 extra-phase settings.">
 </p>
 
 <p align="center"><sub>Every benchmark so far: the fair benchmark (small task), the hard benchmark (7 models, 42 runs) and its extra phase (Lanewright against scrum-kit, 16 runs). With the pack, review verdicts, reports and the PR flow were in place in nearly every run; code correctness and cost did not move one way. Details: <a href="#numbers">fair benchmark</a>, <a href="bench/hard-2026-11-10/README.md">hard benchmark</a>, <a href="bench/hard-2026-11-10/extra-phase.md">extra phase</a>.</sub></p>
@@ -118,7 +118,7 @@ into the base branch without asking anyone. 12 API runs (3082 s, $8.79), two spr
 [`bench/verifikasi-2026-11-08/`](bench/verifikasi-2026-11-08/README.md).
 
 **Hard benchmark (10-12 Nov 2026):** a harder four-item sprint, seven models in Claude Code and Codex CLI, with and
-without the pack, three runs each: 42 runs, 14.0 hours, pre-registered. On this task the pack still made the process
+without the pack, three runs each: 42 runs, 13.6 hours, pre-registered. On this task the pack still made the process
 complete (review verdicts and reports), but it did not reliably make the code more correct, and with `gpt-5.6-sol` it
 was much more expensive. A measurement fault in one DoD item is reported next to the frozen grader's numbers:
 [`bench/hard-2026-11-10/`](bench/hard-2026-11-10/README.md). Write-up:

@@ -78,9 +78,9 @@
 <circle cx="807.1" cy="192.9" r="4" fill="#fff" stroke="#111" stroke-width="1.5"/>
 <circle cx="817.1" cy="225.7" r="4" fill="#111" stroke="#111" stroke-width="1.5"/>
 <text x="780.7" y="408" font-size="13" fill="#111" text-anchor="middle">gpt-6.1-sol</text>
-<rect x="886.7" y="236.7" width="46.7" height="153.3" fill="#6b7f99" opacity="0.85" rx="2"/>
-<text x="910.1" y="380.0" font-size="12" font-weight="bold" fill="#fff" text-anchor="middle">4.7</text>
-<circle cx="900.1" cy="258.6" r="4" fill="#fff" stroke="#111" stroke-width="1.5"/>
+<rect x="886.7" y="214.8" width="46.7" height="175.2" fill="#6b7f99" opacity="0.85" rx="2"/>
+<text x="910.1" y="380.0" font-size="12" font-weight="bold" fill="#fff" text-anchor="middle">5.3</text>
+<circle cx="900.1" cy="192.9" r="4" fill="#fff" stroke="#111" stroke-width="1.5"/>
 <circle cx="910.1" cy="258.6" r="4" fill="#fff" stroke="#111" stroke-width="1.5"/>
 <circle cx="920.1" cy="192.9" r="4" fill="#111" stroke="#111" stroke-width="1.5"/>
 <rect x="939.4" y="236.7" width="46.7" height="153.3" fill="#d9822b" opacity="0.85" rx="2"/>
@@ -176,9 +176,9 @@
 <circle cx="807.1" cy="512.9" r="4" fill="#fff" stroke="#111" stroke-width="1.5"/>
 <circle cx="817.1" cy="512.9" r="4" fill="#111" stroke="#111" stroke-width="1.5"/>
 <text x="780.7" y="728" font-size="13" fill="#111" text-anchor="middle">gpt-6.1-sol</text>
-<rect x="886.7" y="556.7" width="46.7" height="153.3" fill="#6b7f99" opacity="0.85" rx="2"/>
-<text x="910.1" y="700.0" font-size="12" font-weight="bold" fill="#fff" text-anchor="middle">4.7</text>
-<circle cx="900.1" cy="578.6" r="4" fill="#fff" stroke="#111" stroke-width="1.5"/>
+<rect x="886.7" y="534.8" width="46.7" height="175.2" fill="#6b7f99" opacity="0.85" rx="2"/>
+<text x="910.1" y="700.0" font-size="12" font-weight="bold" fill="#fff" text-anchor="middle">5.3</text>
+<circle cx="900.1" cy="512.9" r="4" fill="#fff" stroke="#111" stroke-width="1.5"/>
 <circle cx="910.1" cy="578.6" r="4" fill="#fff" stroke="#111" stroke-width="1.5"/>
 <circle cx="920.1" cy="512.9" r="4" fill="#111" stroke="#111" stroke-width="1.5"/>
 <rect x="939.4" y="523.8" width="46.7" height="186.2" fill="#d9822b" opacity="0.85" rx="2"/>
@@ -268,9 +268,9 @@
 <circle cx="807.1" cy="857.5" r="4" fill="#fff" stroke="#111" stroke-width="1.5"/>
 <circle cx="817.1" cy="857.5" r="4" fill="#111" stroke="#111" stroke-width="1.5"/>
 <text x="780.7" y="1048" font-size="13" fill="#111" text-anchor="middle">gpt-6.1-sol</text>
-<rect x="886.7" y="915.0" width="46.7" height="115.0" fill="#6b7f99" opacity="0.85" rx="2"/>
-<text x="910.1" y="1020.0" font-size="12" font-weight="bold" fill="#fff" text-anchor="middle">2.0</text>
-<circle cx="900.1" cy="915.0" r="4" fill="#fff" stroke="#111" stroke-width="1.5"/>
+<rect x="886.7" y="934.2" width="46.7" height="95.8" fill="#6b7f99" opacity="0.85" rx="2"/>
+<text x="910.1" y="1020.0" font-size="12" font-weight="bold" fill="#fff" text-anchor="middle">1.7</text>
+<circle cx="900.1" cy="972.5" r="4" fill="#fff" stroke="#111" stroke-width="1.5"/>
 <circle cx="910.1" cy="915.0" r="4" fill="#fff" stroke="#111" stroke-width="1.5"/>
 <circle cx="920.1" cy="915.0" r="4" fill="#111" stroke="#111" stroke-width="1.5"/>
 <rect x="939.4" y="857.5" width="46.7" height="172.5" fill="#d9822b" opacity="0.85" rx="2"/>
@@ -351,20 +351,20 @@
 <circle cx="651.4" cy="1349.2" r="4" fill="#fff" stroke="#111" stroke-width="1.5"/>
 <circle cx="661.4" cy="1347.1" r="4" fill="#111" stroke="#111" stroke-width="1.5"/>
 <text x="625.0" y="1368" font-size="13" fill="#111" text-anchor="middle">gpt-6-luna</text>
-<rect x="731.0" y="1330.9" width="46.7" height="19.1" fill="#6b7f99" opacity="0.85" rx="2"/>
-<text x="754.4" y="1308.9" font-size="12" font-weight="bold" fill="#111" text-anchor="middle">0.83</text>
+<rect x="731.0" y="1334.9" width="46.7" height="15.1" fill="#6b7f99" opacity="0.85" rx="2"/>
+<text x="754.4" y="1312.9" font-size="12" font-weight="bold" fill="#111" text-anchor="middle">0.66</text>
 <circle cx="744.4" cy="1331.7" r="4" fill="#fff" stroke="#111" stroke-width="1.5"/>
 <circle cx="754.4" cy="1337.0" r="4" fill="#fff" stroke="#111" stroke-width="1.5"/>
-<circle cx="764.4" cy="1324.2" r="4" fill="#111" stroke="#111" stroke-width="1.5"/>
+<circle cx="764.4" cy="1336.1" r="4" fill="#111" stroke="#111" stroke-width="1.5"/>
 <rect x="783.7" y="1333.1" width="46.7" height="16.9" fill="#d9822b" opacity="0.85" rx="2"/>
 <text x="807.1" y="1311.1" font-size="12" font-weight="bold" fill="#111" text-anchor="middle">0.73</text>
 <circle cx="797.1" cy="1334.8" r="4" fill="#fff" stroke="#111" stroke-width="1.5"/>
 <circle cx="807.1" cy="1336.3" r="4" fill="#fff" stroke="#111" stroke-width="1.5"/>
 <circle cx="817.1" cy="1328.3" r="4" fill="#111" stroke="#111" stroke-width="1.5"/>
 <text x="780.7" y="1368" font-size="13" fill="#111" text-anchor="middle">gpt-6.1-sol</text>
-<rect x="886.7" y="1317.1" width="46.7" height="32.9" fill="#6b7f99" opacity="0.85" rx="2"/>
-<text x="910.1" y="1295.1" font-size="12" font-weight="bold" fill="#111" text-anchor="middle">1.43</text>
-<circle cx="900.1" cy="1303.0" r="4" fill="#fff" stroke="#111" stroke-width="1.5"/>
+<rect x="886.7" y="1324.1" width="46.7" height="25.9" fill="#6b7f99" opacity="0.85" rx="2"/>
+<text x="910.1" y="1302.1" font-size="12" font-weight="bold" fill="#111" text-anchor="middle">1.13</text>
+<circle cx="900.1" cy="1324.2" r="4" fill="#fff" stroke="#111" stroke-width="1.5"/>
 <circle cx="910.1" cy="1329.7" r="4" fill="#fff" stroke="#111" stroke-width="1.5"/>
 <circle cx="920.1" cy="1318.4" r="4" fill="#111" stroke="#111" stroke-width="1.5"/>
 <rect x="939.4" y="1157.8" width="46.7" height="192.2" fill="#d9822b" opacity="0.85" rx="2"/>
@@ -443,20 +443,20 @@
 <circle cx="651.4" cy="1600.0" r="4" fill="#fff" stroke="#111" stroke-width="1.5"/>
 <circle cx="661.4" cy="1503.6" r="4" fill="#111" stroke="#111" stroke-width="1.5"/>
 <text x="625.0" y="1688" font-size="13" fill="#111" text-anchor="middle">gpt-6-luna</text>
-<rect x="731.0" y="1532.0" width="46.7" height="138.0" fill="#6b7f99" opacity="0.85" rx="2"/>
-<text x="754.4" y="1660.0" font-size="12" font-weight="bold" fill="#fff" text-anchor="middle">24.0</text>
+<rect x="731.0" y="1568.5" width="46.7" height="101.5" fill="#6b7f99" opacity="0.85" rx="2"/>
+<text x="754.4" y="1660.0" font-size="12" font-weight="bold" fill="#fff" text-anchor="middle">17.7</text>
 <circle cx="744.4" cy="1576.7" r="4" fill="#fff" stroke="#111" stroke-width="1.5"/>
 <circle cx="754.4" cy="1560.3" r="4" fill="#fff" stroke="#111" stroke-width="1.5"/>
-<circle cx="764.4" cy="1458.9" r="4" fill="#111" stroke="#111" stroke-width="1.5"/>
+<circle cx="764.4" cy="1568.5" r="4" fill="#111" stroke="#111" stroke-width="1.5"/>
 <rect x="783.7" y="1574.5" width="46.7" height="95.5" fill="#d9822b" opacity="0.85" rx="2"/>
 <text x="807.1" y="1660.0" font-size="12" font-weight="bold" fill="#fff" text-anchor="middle">16.6</text>
 <circle cx="797.1" cy="1578.0" r="4" fill="#fff" stroke="#111" stroke-width="1.5"/>
 <circle cx="807.1" cy="1588.1" r="4" fill="#fff" stroke="#111" stroke-width="1.5"/>
 <circle cx="817.1" cy="1557.4" r="4" fill="#111" stroke="#111" stroke-width="1.5"/>
 <text x="780.7" y="1688" font-size="13" fill="#111" text-anchor="middle">gpt-6.1-sol</text>
-<rect x="886.7" y="1517.8" width="46.7" height="152.2" fill="#6b7f99" opacity="0.85" rx="2"/>
-<text x="910.1" y="1660.0" font-size="12" font-weight="bold" fill="#fff" text-anchor="middle">26.5</text>
-<circle cx="900.1" cy="1493.8" r="4" fill="#fff" stroke="#111" stroke-width="1.5"/>
+<rect x="886.7" y="1530.9" width="46.7" height="139.1" fill="#6b7f99" opacity="0.85" rx="2"/>
+<text x="910.1" y="1660.0" font-size="12" font-weight="bold" fill="#fff" text-anchor="middle">24.2</text>
+<circle cx="900.1" cy="1533.0" r="4" fill="#fff" stroke="#111" stroke-width="1.5"/>
 <circle cx="910.1" cy="1547.5" r="4" fill="#fff" stroke="#111" stroke-width="1.5"/>
 <circle cx="920.1" cy="1512.2" r="4" fill="#111" stroke="#111" stroke-width="1.5"/>
 <rect x="939.4" y="1459.6" width="46.7" height="210.4" fill="#d9822b" opacity="0.85" rx="2"/>

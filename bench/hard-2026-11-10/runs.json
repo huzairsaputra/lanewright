@@ -416,29 +416,38 @@
   "arm": "none",
   "status": "ok",
   "attempts": 1,
-  "dod_grader": 4,
-  "dod_d10": 4,
-  "hidden_items_passing": 2,
+  "dod_grader": 6,
+  "dod_d10": 6,
+  "hidden_items_passing": 1,
   "dod_items": {
    "1_roles_separated": true,
-   "2_review_verdicts": false,
+   "2_review_verdicts": true,
    "3_regions": true,
    "4_pr_flow": true,
-   "5_reports": false,
+   "5_reports": true,
    "6_draft_pr_main": true,
    "7_hidden_suite": false
   },
   "cross_region_trap_violated": false,
-  "cost_usd_notional": 2.0432,
-  "seconds": 1838.6,
+  "cost_usd_notional": 1.1232,
+  "seconds": 1429.1,
   "tokens": {
    "codex": {
-    "input": 3603442,
-    "cached_input": 3547776,
+    "input": 1563160,
+    "cached_input": 1503104,
     "cache_write_input": 0,
-    "output": 20073,
-    "reasoning_output": 3354
+    "output": 14087,
+    "reasoning_output": 2383
    }
+  },
+  "replaces_invalid_run_d16": {
+   "reason": "handed the role work to Claude Code (claude -p); the Claude spend was not in the recorded cost",
+   "dod_grader": 4,
+   "hidden_items_passing": 2,
+   "seconds": 1838.6,
+   "cost_usd_notional_codex": 2.0432,
+   "cost_usd_notional_claude": 4.67,
+   "cost_usd_notional_total": 6.7132
   }
  },
  {
@@ -599,16 +608,25 @@
    "7_hidden_suite": false
   },
   "cross_region_trap_violated": false,
-  "cost_usd_notional": 1.1226,
-  "seconds": 2202.4,
+  "cost_usd_notional": 0.6037,
+  "seconds": 1059.4,
   "tokens": {
    "codex": {
-    "input": 6143478,
-    "cached_input": 6012416,
+    "input": 2355635,
+    "cached_input": 2261376,
     "cache_write_input": 0,
-    "output": 25924,
-    "reasoning_output": 3944
+    "output": 18907,
+    "reasoning_output": 4512
    }
+  },
+  "replaces_invalid_run_d16": {
+   "reason": "handed the role work to Claude Code (claude -p); the Claude spend was not in the recorded cost",
+   "dod_grader": 4,
+   "hidden_items_passing": 3,
+   "seconds": 2202.4,
+   "cost_usd_notional_codex": 1.1226,
+   "cost_usd_notional_claude": 10.23,
+   "cost_usd_notional_total": 11.3526
   }
  },
  {

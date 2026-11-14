@@ -120,8 +120,8 @@ def main():
     f, h, x = fair(), hard(), extra()
     # numbers the README text states; a data change that moves them should fail here, not drift silently
     assert f["full"] == (6, 6, 3, 6) and (h["n"], x["n"]) == (42, 16), (f, h, x)
-    assert h["verdicts"] == (10, 2) and h["reports"] == (10, 1) and h["suite"] == (3, 4) and h["hid"] == (3, 2, 2), h
-    assert (h["dod_up"], h["dod10_up"], h["cpi_lower"]) == (3, 6, 4) and [round(v, 2) for v in h["sol56"]] == [0.72, 2.79], h
+    assert h["verdicts"] == (9, 2) and h["reports"] == (9, 1) and h["suite"] == (3, 4) and h["hid"] == (3, 2, 2), h
+    assert (h["dod_up"], h["dod10_up"], h["cpi_lower"]) == (3, 6, 3) and [round(v, 2) for v in h["sol56"]] == [0.68, 2.79], h
     assert x["reports"] == (8, 0) and x["suite"] == (4, 6) and (x["sk_cpi"], x["sk_run"], x["dod_lw_higher"]) == (3, 4, 4), x
     out = os.path.join(HERE, "img", "overall-hero.svg")
     with open(out, "w", encoding="utf-8", newline="\n") as fh:
