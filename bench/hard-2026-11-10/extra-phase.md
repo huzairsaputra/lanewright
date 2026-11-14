@@ -117,6 +117,25 @@ used above. Added for this phase:
   100% (it was 90%). Three runs started above the old limit; none was cut.
 - **D14:** the Claude price correction described in the [README](README.md). Every cost here uses the corrected
   prices; Opus-only runs (S3) did not change.
+- **D15 (found 14 Nov):** role sessions that a pack starts as separate `claude -p` processes did not inherit the
+  orchestrator's `--setting-sources project`, so they loaded the account's user-level settings. On the first account
+  that included the operator's ponytail plugin, which adds a session-start prompt asking for the smallest change. It is
+  in every role transcript of the 8 first-account runs that still exist (78 of 78; the role transcripts of x-s4-sk-2
+  are gone) and in none of the 8 second-account runs. Each pack had it in 4 of its 8 runs. The four cells with one run
+  each way show no effect beyond normal run-to-run spread:
+
+  | Cell | Without (hidden / DoD / cost) | With (hidden / DoD / cost) | Cost |
+  |---|---|---|---|
+  | S2 Lanewright | 4 / 6 / $3.18 | 4 / 6 / $3.32 | +4% |
+  | S3 Lanewright | 4 / 6 / $10.43 | 3 / 5 / $10.64 | +2% |
+  | S4 scrum-kit | 4 / 5 / $5.78 | 4 / 5 / $4.25 (first account, transcripts gone) | −26% |
+  | S5 scrum-kit | 1 / 2 / $1.22 | 2 / 4 / $2.48 | +103% |
+  | **Total** | **13 / 19 / $20.61** | **13 / 20 / $20.69** | **+0.4%** |
+
+  Two runs under identical conditions differed by −48% to +15% in cost in this phase. Four pairs cannot show that the
+  effect is zero, only that it is not larger than that spread. No conclusion above changes. The Claude runs of stages
+  1 and 2 are not affected (their roles ran inside the orchestrator's session), and the advisor phase runs with the
+  plugin turned off.
 
 ## Limits
 
