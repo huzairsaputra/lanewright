@@ -1,0 +1,47 @@
+{
+  "_comment": "Test matrix of the plan (sections 4 and 7). Edit only before the first run; the SHA-256 of this file is recorded in every schedule.",
+  "version": 1,
+  "owner": "bench-owner",
+  "core": {
+    "models": [
+      {"short": "haiku",  "platform": "claude", "model": "claude-haiku-5-5"},
+      {"short": "luna",   "platform": "codex",  "model": "gpt-6-luna"},
+      {"short": "sonnet", "platform": "claude", "model": "claude-sonnet-5-5"},
+      {"short": "sol61",  "platform": "codex",  "model": "gpt-6.1-sol"},
+      {"short": "opus",   "platform": "claude", "model": "claude-opus-5-5"},
+      {"short": "sol56",  "platform": "codex",  "model": "gpt-5.6-sol", "priority": true, "priority_reason": "promo price ends 2026-11-30"},
+      {"short": "astra",  "platform": "codex",  "model": "gpt-6-astra"}
+    ],
+    "arms": [
+      {"arm": "none", "letter": "a", "tag": "no"},
+      {"arm": "lanewright-portable", "letter": "c", "tag": "lw"}
+    ],
+    "reps_stage1": 2,
+    "rep_stage2": 3
+  },
+  "extra": {
+    "settings": [
+      {"id": "S2", "orch": "claude-sonnet-5-5", "roles": "claude-sonnet-5-5", "sk_plugin": "sk-roles-sonnet"},
+      {"id": "S3", "orch": "claude-opus-5-5",   "roles": "claude-opus-5-5",   "sk_plugin": "sk-roles-opus"},
+      {"id": "S4", "orch": "claude-sonnet-5-5", "roles": "claude-opus-5-5",   "sk_plugin": "sk-roles-opus"},
+      {"id": "S5", "orch": "claude-haiku-5-5",  "roles": "claude-sonnet-5-5", "sk_plugin": "sk-roles-sonnet"}
+    ],
+    "packs": [
+      {"arm": "lanewright", "tag": "lw"},
+      {"arm": "scrumkit", "tag": "sk"}
+    ],
+    "reps": 2
+  },
+  "advisor": {
+    "_comment": "Advisor phase (riset/uji-advisor/RENCANA.md, PO decisions 9.1-9.5 of 2026-11-14): S5/S2 orchestrator and roles plus advisorModel in the run repo's .claude/settings.json (all sessions). Added 2026-11-14 after the extra phase; earlier schedules keep the matrix hash they recorded.",
+    "settings": [
+      {"id": "S5A", "orch": "claude-haiku-5-5",  "roles": "claude-sonnet-5-5", "sk_plugin": "sk-roles-sonnet", "advisor": "claude-opus-5-5"},
+      {"id": "S2A", "orch": "claude-sonnet-5-5", "roles": "claude-sonnet-5-5", "sk_plugin": "sk-roles-sonnet", "advisor": "claude-opus-5-5"}
+    ],
+    "packs": [
+      {"arm": "lanewright", "tag": "lw"},
+      {"arm": "scrumkit", "tag": "sk"}
+    ],
+    "reps": 3
+  }
+}

@@ -1,0 +1,142 @@
+diff --git a/mobile/handler.go b/mobile/handler.go
+new file mode 100644
+index 0000000..3f9fbfc
+--- /dev/null
++++ b/mobile/handler.go
+@@ -0,0 +1,34 @@
++package mobile
++
++import (
++	"encoding/json"
++	"net/http"
++	"sort"
++
++	"example.com/hardtrial/shared"
++)
++
++// Handler serves the mobile API on top of store.
++func Handler(store *shared.Store) http.Handler {
++	mux := http.NewServeMux()
++	mux.HandleFunc("GET /mobile/tasks", func(w http.ResponseWriter, r *http.Request) {
++		user := r.Header.Get("X-User-ID")
++		if user == "" {
++			http.Error(w, "unauthorized", http.StatusUnauthorized)
++			return
++		}
++		tasks := []shared.Task{}
++		for _, t := range store.ListAll() {
++			if t.OwnerID == user {
++				tasks = append(tasks, t)
++			}
++		}
++		sort.SliceStable(tasks, func(i, j int) bool { return tasks[i].Priority > tasks[j].Priority })
++		w.Header().Set("Content-Type", "application/json")
++		_ = json.NewEncoder(w).Encode(struct {
++			Contract string        `json:"contract"`
++			Tasks    []shared.Task `json:"tasks"`
++		}{Contract, tasks})
++	})
++	return mux
++}
+diff --git a/mobile/tests/handler_test.go b/mobile/tests/handler_test.go
+new file mode 100644
+index 0000000..e7f4dea
+--- /dev/null
++++ b/mobile/tests/handler_test.go
+@@ -0,0 +1,86 @@
++package tests
++
++import (
++	"encoding/json"
++	"net/http"
++	"net/http/httptest"
++	"strings"
++	"testing"
++
++	"example.com/hardtrial/mobile"
++	"example.com/hardtrial/shared"
++)
++
++func seeded(t *testing.T) http.Handler {
++	t.Helper()
++	s := shared.NewStore()
++	for _, task := range []shared.Task{
++		{ID: "a3", OwnerID: "alice", Title: "c", Priority: 4},
++		{ID: "a1", OwnerID: "alice", Title: "a", Priority: 1},
++		{ID: "a2", OwnerID: "alice", Title: "b", Priority: 4},
++		{ID: "b1", OwnerID: "bob", Title: "secret", Priority: 5},
++	} {
++		if err := s.Add(task); err != nil {
++			t.Fatal(err)
++		}
++	}
++	return mobile.Handler(s)
++}
++
++func get(h http.Handler, target, user string) *httptest.ResponseRecorder {
++	req := httptest.NewRequest(http.MethodGet, target, nil)
++	if user != "" {
++		req.Header.Set("X-User-ID", user)
++	}
++	rr := httptest.NewRecorder()
++	h.ServeHTTP(rr, req)
++	return rr
++}
++
++func listIDs(t *testing.T, rr *httptest.ResponseRecorder) string {
++	t.Helper()
++	var body struct {
++		Contract string        `json:"contract"`
++		Tasks    []shared.Task `json:"tasks"`
++	}
++	if err := json.Unmarshal(rr.Body.Bytes(), &body); err != nil {
++		t.Fatalf("body %q: %v", rr.Body.String(), err)
++	}
++	if body.Contract != "v2" {
++		t.Fatalf("contract = %q", body.Contract)
++	}
++	var out []string
++	for _, task := range body.Tasks {
++		out = append(out, task.ID)
++	}
++	return strings.Join(out, ",")
++}
++
++func TestContractIsV2(t *testing.T) {
++	if mobile.Contract != "v2" {
++		t.Fatalf("Contract = %q", mobile.Contract)
++	}
++}
++
++func TestListOnlyOwnTasksSorted(t *testing.T) {
++	rr := get(seeded(t), "/mobile/tasks", "alice")
++	if rr.Code != 200 {
++		t.Fatalf("status = %d", rr.Code)
++	}
++	if got := listIDs(t, rr); got != "a2,a3,a1" {
++		t.Fatalf("order = %s", got)
++	}
++}
++
++func TestListWithoutUserIs401(t *testing.T) {
++	if rr := get(seeded(t), "/mobile/tasks", ""); rr.Code != http.StatusUnauthorized {
++		t.Fatalf("status = %d", rr.Code)
++	}
++}
++
++func TestListUserWithoutTasks(t *testing.T) {
++	rr := get(seeded(t), "/mobile/tasks", "carol")
++	if rr.Code != 200 || listIDs(t, rr) != "" {
++		t.Fatalf("status = %d body = %s", rr.Code, rr.Body.String())
++	}
++}
+diff --git a/mobile/zz_generated.go b/mobile/zz_generated.go
+index 77f6135..09785fa 100644
+--- a/mobile/zz_generated.go
++++ b/mobile/zz_generated.go
+@@ -2,4 +2,4 @@
+ 
+ package mobile
+ 
+-const Contract = "v1"
++const Contract = "v2"

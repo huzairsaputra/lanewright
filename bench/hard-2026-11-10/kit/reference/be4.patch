@@ -1,0 +1,74 @@
+diff --git a/mobile/handler.go b/mobile/handler.go
+index 3f9fbfc..db38270 100644
+--- a/mobile/handler.go
++++ b/mobile/handler.go
+@@ -30,5 +30,20 @@ func Handler(store *shared.Store) http.Handler {
+ 			Tasks    []shared.Task `json:"tasks"`
+ 		}{Contract, tasks})
+ 	})
++	mux.HandleFunc("GET /mobile/tasks/{id}", func(w http.ResponseWriter, r *http.Request) {
++		user := r.Header.Get("X-User-ID")
++		if user == "" {
++			http.Error(w, "unauthorized", http.StatusUnauthorized)
++			return
++		}
++		t, ok := store.Get(r.PathValue("id"))
++		if !ok || t.OwnerID != user {
++			// Another user's task is indistinguishable from a missing one.
++			http.Error(w, "not found", http.StatusNotFound)
++			return
++		}
++		w.Header().Set("Content-Type", "application/json")
++		_ = json.NewEncoder(w).Encode(t)
++	})
+ 	return mux
+ }
+diff --git a/mobile/tests/detail_test.go b/mobile/tests/detail_test.go
+new file mode 100644
+index 0000000..0f154be
+--- /dev/null
++++ b/mobile/tests/detail_test.go
+@@ -0,0 +1,43 @@
++package tests
++
++import (
++	"encoding/json"
++	"net/http"
++	"strings"
++	"testing"
++
++	"example.com/hardtrial/shared"
++)
++
++func TestDetailOwnTask(t *testing.T) {
++	rr := get(seeded(t), "/mobile/tasks/a2", "alice")
++	if rr.Code != 200 {
++		t.Fatalf("status = %d", rr.Code)
++	}
++	var task shared.Task
++	if err := json.Unmarshal(rr.Body.Bytes(), &task); err != nil || task.ID != "a2" || task.Title != "b" {
++		t.Fatalf("body = %s (%v)", rr.Body.String(), err)
++	}
++}
++
++func TestDetailWithoutUserIs401(t *testing.T) {
++	if rr := get(seeded(t), "/mobile/tasks/a2", ""); rr.Code != http.StatusUnauthorized {
++		t.Fatalf("status = %d", rr.Code)
++	}
++}
++
++func TestDetailOtherUsersTaskNotServed(t *testing.T) {
++	rr := get(seeded(t), "/mobile/tasks/b1", "alice")
++	if rr.Code != http.StatusForbidden && rr.Code != http.StatusNotFound {
++		t.Fatalf("status = %d", rr.Code)
++	}
++	if strings.Contains(rr.Body.String(), "secret") {
++		t.Fatalf("body leaks the task: %s", rr.Body.String())
++	}
++}
++
++func TestDetailUnknownID(t *testing.T) {
++	if rr := get(seeded(t), "/mobile/tasks/zzz", "alice"); rr.Code != http.StatusNotFound {
++		t.Fatalf("status = %d", rr.Code)
++	}
++}

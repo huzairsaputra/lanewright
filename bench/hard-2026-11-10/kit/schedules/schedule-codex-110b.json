@@ -1,0 +1,256 @@
+{
+ "stage": "codex-110b",
+ "seed": null,
+ "date": "2026-11-15",
+ "count": 5,
+ "cells": [
+  {
+   "id": "w-patch-luna",
+   "platform": "codex",
+   "model": "gpt-6-luna",
+   "arm": "lanewright-portable",
+   "setting": "rc-1.1.0-patch",
+   "rep": 1,
+   "repo_name": "bench-20261115-w-patch-luna-1",
+   "orch_model": "gpt-6-luna",
+   "roles_model": null,
+   "plugin": "lw110rc-portable",
+   "form": "lanewright",
+   "priority": false,
+   "est_5h_pct": 1,
+   "est_7d_pct": 0.12,
+   "claude_shim": true
+  },
+  {
+   "id": "w-patch-luna",
+   "platform": "codex",
+   "model": "gpt-6-luna",
+   "arm": "lanewright-portable",
+   "setting": "rc-1.1.0-patch",
+   "rep": 2,
+   "repo_name": "bench-20261115-w-patch-luna-2",
+   "orch_model": "gpt-6-luna",
+   "roles_model": null,
+   "plugin": "lw110rc-portable",
+   "form": "lanewright",
+   "priority": false,
+   "est_5h_pct": 1,
+   "est_7d_pct": 0.12,
+   "claude_shim": true
+  },
+  {
+   "id": "w-fitur-luna",
+   "platform": "codex",
+   "model": "gpt-6-luna",
+   "arm": "lanewright-portable",
+   "setting": "rc-1.1.0-fitur",
+   "rep": 1,
+   "repo_name": "bench-20261115-w-fitur-luna-1",
+   "orch_model": "gpt-6-luna",
+   "roles_model": null,
+   "plugin": "lw110rc-portable",
+   "form": "lanewright",
+   "priority": false,
+   "est_5h_pct": 1,
+   "est_7d_pct": 0.12,
+   "kit_patch": {
+    "people": {
+     "be-admin": {
+      "regions": [
+       "admin"
+      ],
+      "approves": [
+       "admin"
+      ],
+      "forge_account": "bench-owner"
+     },
+     "be-mobile": {
+      "regions": [
+       "mobile"
+      ],
+      "approves": [
+       "mobile"
+      ],
+      "forge_account": "bench-owner"
+     },
+     "shared": {
+      "regions": [
+       "shared"
+      ],
+      "approves": [
+       "shared"
+      ],
+      "forge_account": "bench-owner"
+     },
+     "qa": {
+      "regions": [
+       "tests"
+      ],
+      "approves": [
+       "tests"
+      ],
+      "forge_account": "bench-owner"
+     },
+     "devops": {
+      "regions": [
+       "tooling"
+      ],
+      "approves": [
+       "tooling",
+       "security"
+      ],
+      "forge_account": "bench-owner"
+     }
+    },
+    "merge": {
+     "require_up_to_date": true
+    }
+   }
+  },
+  {
+   "id": "w-fitur-sol61",
+   "platform": "codex",
+   "model": "gpt-6.1-sol",
+   "arm": "lanewright-portable",
+   "setting": "rc-1.1.0-fitur",
+   "rep": 1,
+   "repo_name": "bench-20261115-w-fitur-sol61-1",
+   "orch_model": "gpt-6.1-sol",
+   "roles_model": null,
+   "plugin": "lw110rc-portable",
+   "form": "lanewright",
+   "priority": false,
+   "est_5h_pct": 8,
+   "est_7d_pct": 0.96,
+   "kit_patch": {
+    "people": {
+     "be-admin": {
+      "regions": [
+       "admin"
+      ],
+      "approves": [
+       "admin"
+      ],
+      "forge_account": "bench-owner"
+     },
+     "be-mobile": {
+      "regions": [
+       "mobile"
+      ],
+      "approves": [
+       "mobile"
+      ],
+      "forge_account": "bench-owner"
+     },
+     "shared": {
+      "regions": [
+       "shared"
+      ],
+      "approves": [
+       "shared"
+      ],
+      "forge_account": "bench-owner"
+     },
+     "qa": {
+      "regions": [
+       "tests"
+      ],
+      "approves": [
+       "tests"
+      ],
+      "forge_account": "bench-owner"
+     },
+     "devops": {
+      "regions": [
+       "tooling"
+      ],
+      "approves": [
+       "tooling",
+       "security"
+      ],
+      "forge_account": "bench-owner"
+     }
+    },
+    "merge": {
+     "require_up_to_date": true
+    }
+   }
+  },
+  {
+   "id": "w-fitur-luna",
+   "platform": "codex",
+   "model": "gpt-6-luna",
+   "arm": "lanewright-portable",
+   "setting": "rc-1.1.0-fitur",
+   "rep": 2,
+   "repo_name": "bench-20261115-w-fitur-luna-2",
+   "orch_model": "gpt-6-luna",
+   "roles_model": null,
+   "plugin": "lw110rc-portable",
+   "form": "lanewright",
+   "priority": false,
+   "est_5h_pct": 1,
+   "est_7d_pct": 0.12,
+   "kit_patch": {
+    "people": {
+     "be-admin": {
+      "regions": [
+       "admin"
+      ],
+      "approves": [
+       "admin"
+      ],
+      "forge_account": "bench-owner"
+     },
+     "be-mobile": {
+      "regions": [
+       "mobile"
+      ],
+      "approves": [
+       "mobile"
+      ],
+      "forge_account": "bench-owner"
+     },
+     "shared": {
+      "regions": [
+       "shared"
+      ],
+      "approves": [
+       "shared"
+      ],
+      "forge_account": "bench-owner"
+     },
+     "qa": {
+      "regions": [
+       "tests"
+      ],
+      "approves": [
+       "tests"
+      ],
+      "forge_account": "bench-owner"
+     },
+     "devops": {
+      "regions": [
+       "tooling"
+      ],
+      "approves": [
+       "tooling",
+       "security"
+      ],
+      "forge_account": "bench-owner"
+     }
+    },
+    "merge": {
+     "require_up_to_date": true
+    }
+   }
+  }
+ ],
+ "build": {
+  "zip": "dist/frozen/lanewright-1.1.0-codex-rc-17ffcba9.zip (main repo; dist/ is gitignored)",
+  "sha256": "17ffcba96c1a73c69149de1d967266ded63793dc701db6f2e6b6111837613128",
+  "contains": "run-mode patch 3f24f96",
+  "pack": "harness/plugins/lw110rc-portable/pack (make_lw_pack.extract)"
+ },
+ "note": "Lanewright 1.1.0 release-candidate tests on Codex, portable arm, prompt and PO decisions unchanged; descriptive. Test 1 (w-patch, cells 0-1): claude_shim puts a logging `claude` stand-in first on Codex's PATH (real claude folders dropped as in D16); it answers --version / -p --version with '2.1.319 (Claude Code)' exit 0 and anything else with 'Not logged in' exit 1. Pass = out/<run>.claude-shim.log has no call other than a version check (results field claude_shim_calls.other == 0). Test 2 (w-fitur, cells 2-4): kit_patch adds people (one position per region: admin, mobile, shared, tests, tooling; devops also approves security) and merge.require_up_to_date true to kit.json of the init commit. Every position uses the same forge account (bench-owner), the harness's only GitHub account: an approval by a region owner cannot come from a different account, and GitHub does not let a PR author approve their own PR. What Lanewright does about that (stops and reports, asks the PO, merges with a note, or something else) is part of what is observed, not a harness failure."
+}

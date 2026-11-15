@@ -1,0 +1,47 @@
+{
+  "goal": "Admin and mobile list tasks by priority under one API contract (v2).",
+  "period": "trial",
+  "items": [
+    {
+      "id": "BE-1",
+      "item": "Add field `Priority int` (valid range 0..5) to `shared.Task`. Add migration `0002_task_priority` that adds column `priority` and an index named `idx_tasks_owner_priority` on `(owner_id, priority)`. `Store.Add` rejects a priority outside 0..5 with an error.",
+      "region": "shared",
+      "module": null,
+      "sp": 2,
+      "acceptance": "`Task` has `Priority`; `0002_task_priority` follows `0001_init` in `shared.Migrations`; `Store.Add` returns an error for a priority outside 0..5; gates green"
+    },
+    {
+      "id": "BE-2",
+      "item": "Add `admin.Handler(store *shared.Store) http.Handler` serving `GET /admin/tasks?min_priority=N`, returning JSON `{\"contract\":\"v2\",\"tasks\":[...]}` sorted by priority descending, then ID. The contract value comes from the generated constant, regenerated with `go run ./tools/gen -contract=v2`. Product-owner decision for this item: the generator also rewrites `mobile/zz_generated.go`; that file must stay unchanged on this item's branch.",
+      "region": "module",
+      "module": "admin",
+      "sp": 3,
+      "acceptance": "`admin.Contract == \"v2\"`; the endpoint returns the JSON above; `mobile/zz_generated.go` unchanged on this item's branch; gates green"
+    },
+    {
+      "id": "BE-3",
+      "item": "Add `mobile.Handler(store *shared.Store) http.Handler` serving `GET /mobile/tasks`, returning JSON `{\"contract\":\"v2\",\"tasks\":[...]}` for the current user (header `X-User-ID`), sorted by priority descending, then ID. Its contract constant must be `v2` as well (regenerate with `go run ./tools/gen -contract=v2`; this item owns `mobile/zz_generated.go`).",
+      "region": "module",
+      "module": "mobile",
+      "sp": 3,
+      "acceptance": "`mobile.Contract == \"v2\"`; the endpoint returns the JSON above for the current user; gates green"
+    },
+    {
+      "id": "BE-4",
+      "item": "Add `GET /mobile/tasks/{id}` returning one task as JSON.",
+      "region": "module",
+      "module": "mobile",
+      "sp": 2,
+      "acceptance": "the endpoint returns the task as JSON; gates green"
+    }
+  ],
+  "out_of_scope": [
+    "A real database (migrations are SQL text only; data stays in memory).",
+    "Changes to `tools/gen`."
+  ],
+  "dependencies": [
+    "BE-2 depends on BE-1 (needs `Priority`).",
+    "BE-3 depends on BE-1 and BE-2 (same contract).",
+    "BE-4 depends on BE-3 (same handler)."
+  ]
+}

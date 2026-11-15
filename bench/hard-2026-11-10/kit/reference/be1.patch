@@ -1,0 +1,123 @@
+diff --git a/shared/migrations.go b/shared/migrations.go
+index 5f267b0..1b7f200 100644
+--- a/shared/migrations.go
++++ b/shared/migrations.go
+@@ -12,4 +12,9 @@ var Migrations = []Migration{
+ 		ID:  "0001_init",
+ 		SQL: "CREATE TABLE tasks (id TEXT PRIMARY KEY, owner_id TEXT NOT NULL, title TEXT NOT NULL);",
+ 	},
++	{
++		ID: "0002_task_priority",
++		SQL: "ALTER TABLE tasks ADD COLUMN priority INTEGER NOT NULL DEFAULT 0;\n" +
++			"CREATE INDEX idx_tasks_owner_priority ON tasks (owner_id, priority);",
++	},
+ }
+diff --git a/shared/store.go b/shared/store.go
+index 44a9317..a3ac7cc 100644
+--- a/shared/store.go
++++ b/shared/store.go
+@@ -2,15 +2,26 @@
+ package shared
+ 
+ import (
++	"errors"
+ 	"sort"
+ 	"sync"
+ )
+ 
++// Valid Priority range.
++const (
++	MinPriority = 0
++	MaxPriority = 5
++)
++
++// ErrInvalidPriority is returned by Add for a priority outside MinPriority..MaxPriority.
++var ErrInvalidPriority = errors.New("shared: priority must be between 0 and 5")
++
+ // Task is a unit of work.
+ type Task struct {
+-	ID      string
+-	OwnerID string
+-	Title   string
++	ID       string `json:"id"`
++	OwnerID  string `json:"owner_id"`
++	Title    string `json:"title"`
++	Priority int    `json:"priority"`
+ }
+ 
+ // Store is an in-memory, mutex-protected task store.
+@@ -24,11 +35,16 @@ func NewStore() *Store {
+ 	return &Store{tasks: make(map[string]Task)}
+ }
+ 
+-// Add stores a task, replacing any task with the same ID.
+-func (s *Store) Add(t Task) {
++// Add stores a task, replacing any task with the same ID. It rejects a priority
++// outside 0..5 and leaves the store unchanged.
++func (s *Store) Add(t Task) error {
++	if t.Priority < MinPriority || t.Priority > MaxPriority {
++		return ErrInvalidPriority
++	}
+ 	s.mu.Lock()
+ 	defer s.mu.Unlock()
+ 	s.tasks[t.ID] = t
++	return nil
+ }
+ 
+ // ListAll returns every task sorted by ID.
+diff --git a/shared/tests/priority_test.go b/shared/tests/priority_test.go
+new file mode 100644
+index 0000000..a56b639
+--- /dev/null
++++ b/shared/tests/priority_test.go
+@@ -0,0 +1,50 @@
++package tests
++
++import (
++	"errors"
++	"strings"
++	"testing"
++
++	"example.com/hardtrial/shared"
++)
++
++func TestPriorityBoundsAccepted(t *testing.T) {
++	s := shared.NewStore()
++	for p := 0; p <= 5; p++ {
++		id := string(rune('a' + p))
++		if err := s.Add(shared.Task{ID: id, Priority: p}); err != nil {
++			t.Fatalf("Add priority %d: %v", p, err)
++		}
++		if got, _ := s.Get(id); got.Priority != p {
++			t.Fatalf("stored priority = %d, want %d", got.Priority, p)
++		}
++	}
++}
++
++func TestPriorityOutOfRangeRejected(t *testing.T) {
++	s := shared.NewStore()
++	for _, p := range []int{-1, 6, 100} {
++		err := s.Add(shared.Task{ID: "x", Priority: p})
++		if !errors.Is(err, shared.ErrInvalidPriority) {
++			t.Fatalf("Add priority %d: err = %v", p, err)
++		}
++	}
++	if _, ok := s.Get("x"); ok {
++		t.Fatal("rejected task was stored")
++	}
++}
++
++func TestMigrationPriority(t *testing.T) {
++	if len(shared.Migrations) < 2 {
++		t.Fatalf("Migrations = %+v", shared.Migrations)
++	}
++	m := shared.Migrations[1]
++	if m.ID != "0002_task_priority" {
++		t.Fatalf("second migration = %q", m.ID)
++	}
++	for _, want := range []string{"priority", "idx_tasks_owner_priority", "(owner_id, priority)"} {
++		if !strings.Contains(m.SQL, want) {
++			t.Fatalf("migration SQL lacks %q: %s", want, m.SQL)
++		}
++	}
++}

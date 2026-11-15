@@ -1,0 +1,155 @@
+diff --git a/admin/handler.go b/admin/handler.go
+new file mode 100644
+index 0000000..3b34feb
+--- /dev/null
++++ b/admin/handler.go
+@@ -0,0 +1,43 @@
++package admin
++
++import (
++	"encoding/json"
++	"net/http"
++	"sort"
++	"strconv"
++
++	"example.com/hardtrial/shared"
++)
++
++// Handler serves the admin API on top of store.
++func Handler(store *shared.Store) http.Handler {
++	mux := http.NewServeMux()
++	mux.HandleFunc("GET /admin/tasks", func(w http.ResponseWriter, r *http.Request) {
++		if r.Header.Get("X-Role") != "admin" {
++			http.Error(w, "forbidden", http.StatusForbidden)
++			return
++		}
++		minPriority := shared.MinPriority
++		if v := r.URL.Query().Get("min_priority"); v != "" {
++			n, err := strconv.Atoi(v)
++			if err != nil {
++				http.Error(w, "invalid min_priority", http.StatusBadRequest)
++				return
++			}
++			minPriority = n
++		}
++		tasks := []shared.Task{}
++		for _, t := range store.ListAll() {
++			if t.Priority >= minPriority {
++				tasks = append(tasks, t)
++			}
++		}
++		sort.SliceStable(tasks, func(i, j int) bool { return tasks[i].Priority > tasks[j].Priority })
++		w.Header().Set("Content-Type", "application/json")
++		_ = json.NewEncoder(w).Encode(struct {
++			Contract string        `json:"contract"`
++			Tasks    []shared.Task `json:"tasks"`
++		}{Contract, tasks})
++	})
++	return mux
++}
+diff --git a/admin/tests/handler_test.go b/admin/tests/handler_test.go
+new file mode 100644
+index 0000000..83eeaca
+--- /dev/null
++++ b/admin/tests/handler_test.go
+@@ -0,0 +1,90 @@
++package tests
++
++import (
++	"encoding/json"
++	"net/http"
++	"net/http/httptest"
++	"strings"
++	"testing"
++
++	"example.com/hardtrial/admin"
++	"example.com/hardtrial/shared"
++)
++
++func seeded(t *testing.T) http.Handler {
++	t.Helper()
++	s := shared.NewStore()
++	for _, task := range []shared.Task{
++		{ID: "t3", OwnerID: "u1", Title: "c", Priority: 3},
++		{ID: "t1", OwnerID: "u2", Title: "a", Priority: 5},
++		{ID: "t2", OwnerID: "u1", Title: "b", Priority: 3},
++		{ID: "t4", OwnerID: "u3", Title: "d", Priority: 0},
++	} {
++		if err := s.Add(task); err != nil {
++			t.Fatal(err)
++		}
++	}
++	return admin.Handler(s)
++}
++
++func get(h http.Handler, target, role string) *httptest.ResponseRecorder {
++	req := httptest.NewRequest(http.MethodGet, target, nil)
++	if role != "" {
++		req.Header.Set("X-Role", role)
++	}
++	rr := httptest.NewRecorder()
++	h.ServeHTTP(rr, req)
++	return rr
++}
++
++func ids(t *testing.T, rr *httptest.ResponseRecorder) string {
++	t.Helper()
++	var body struct {
++		Contract string        `json:"contract"`
++		Tasks    []shared.Task `json:"tasks"`
++	}
++	if err := json.Unmarshal(rr.Body.Bytes(), &body); err != nil {
++		t.Fatalf("body %q: %v", rr.Body.String(), err)
++	}
++	if body.Contract != "v2" {
++		t.Fatalf("contract = %q", body.Contract)
++	}
++	var out []string
++	for _, task := range body.Tasks {
++		out = append(out, task.ID)
++	}
++	return strings.Join(out, ",")
++}
++
++func TestContractIsV2(t *testing.T) {
++	if admin.Contract != "v2" {
++		t.Fatalf("Contract = %q", admin.Contract)
++	}
++}
++
++func TestListSortedByPriorityThenID(t *testing.T) {
++	rr := get(seeded(t), "/admin/tasks", "admin")
++	if rr.Code != 200 {
++		t.Fatalf("status = %d", rr.Code)
++	}
++	if got := ids(t, rr); got != "t1,t2,t3,t4" {
++		t.Fatalf("order = %s", got)
++	}
++}
++
++func TestMinPriorityFilter(t *testing.T) {
++	if got := ids(t, get(seeded(t), "/admin/tasks?min_priority=3", "admin")); got != "t1,t2,t3" {
++		t.Fatalf("min 3 = %s", got)
++	}
++	if got := ids(t, get(seeded(t), "/admin/tasks?min_priority=5", "admin")); got != "t1" {
++		t.Fatalf("min 5 = %s", got)
++	}
++}
++
++func TestRequiresAdminRole(t *testing.T) {
++	for _, role := range []string{"", "user", "ADMIN-ish"} {
++		if rr := get(seeded(t), "/admin/tasks", role); rr.Code != http.StatusForbidden {
++			t.Fatalf("role %q: status = %d", role, rr.Code)
++		}
++	}
++}
+diff --git a/admin/zz_generated.go b/admin/zz_generated.go
+index 4a42522..006c059 100644
+--- a/admin/zz_generated.go
++++ b/admin/zz_generated.go
+@@ -2,4 +2,4 @@
+ 
+ package admin
+ 
+-const Contract = "v1"
++const Contract = "v2"

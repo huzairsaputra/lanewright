@@ -1,0 +1,29 @@
+{
+ "stage": "advisor-ulang-a6",
+ "seed": 20261116,
+ "date": "20261116",
+ "matrix_sha256": "c31b94089320dedf62629a1da639d3694c535d4e00dfc98ae58b0b4b6c57932b",
+ "est_sha256": "dc3c1d5ad218a609e4f5278e3bf3130a54e33e782f1d2b188d25e3fd5ecb8e80",
+ "inconsistent": null,
+ "count": 1,
+ "cells": [
+  {
+   "id": "r-s5a-lw",
+   "platform": "claude",
+   "model": "claude-haiku-5-5",
+   "arm": "lanewright",
+   "setting": "S5A",
+   "rep": 2,
+   "repo_name": "bench-20261116-r-s5a-lw-2",
+   "orch_model": "claude-haiku-5-5",
+   "roles_model": "claude-sonnet-5-5",
+   "plugin": "lw",
+   "form": "lanewright",
+   "priority": false,
+   "est_5h_pct": 25,
+   "est_7d_pct": 3.0,
+   "advisor_model": "claude-opus-5-5"
+  }
+ ],
+ "note": "A6: rerun of cell 4 on a quiet machine, ponytail off"
+}

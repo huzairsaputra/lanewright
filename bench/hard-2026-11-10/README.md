@@ -30,6 +30,10 @@ costs a little more per run and per passed item ($0.22 to $0.24), not less (H3).
 **Extra phase, 13-14 Nov 2026:** Lanewright against scrum-kit 1.5.0 in Claude Code, four model settings, 16 runs.
 Results, H5 and H6: [extra-phase.md](extra-phase.md).
 
+**Claude Code against Codex CLI:** the 42 runs below regrouped by list-price pair, one table and one chart:
+[claude-vs-codex.md](claude-vs-codex.md). **Open kit:** task, hidden tests, grader, prompts and harness:
+[kit/](kit/README.md).
+
 ## Design
 
 - **Task:** a new Go repository and one sprint of four items (BE-1 to BE-4) with dependencies across modules, an
@@ -166,8 +170,10 @@ only.
 
 ## What is still private
 
-The task, the hidden tests, the prompts and the harness stay private, because the next phase (an advisor setting)
-reuses them. The extra phase is done and published: [extra-phase.md](extra-phase.md).
+Since 15 Nov 2026, after the advisor trial that reused them, the task, the hidden tests, the grader, the prompts, the
+harness and the schedules are public in [kit/](kit/README.md). The packs under test are not part of it (scrum-kit is
+public on its own, Lanewright is a paid product). The per-run streams, the run repositories' archive and the logs stay
+private.
 
 ## Limits
 

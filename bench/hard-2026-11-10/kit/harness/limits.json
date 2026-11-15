@@ -1,0 +1,33 @@
+{
+  "_comment": "Subscription-limit profiles. Utilization values are percent (0..100) in this file; the Claude stream reports a 0..1 fraction. calibration_* are ESTIMATES from the 2026-11-09 plan section 9a (list-price notional dollars per 100 percent of a window); recalibrate after the pilot runs, do not treat as truth.",
+  "calibration_usd_per_100pct": {
+    "claude_five_hour": 29,
+    "claude_seven_day": 240,
+    "verified": false,
+    "source": "plan 9a, old runs, 2026-11-09"
+  },
+  "profiles": {
+    "afk": {
+      "_comment": "Unattended chain: do not START a dispatch when either window is already high.",
+      "no_start_if_five_hour_gte": 80,
+      "no_start_if_seven_day_gte": 70,
+      "kill_at": 95
+    },
+    "run": {
+      "_comment": "Planned benchmark run: start only if current + estimate stays under the caps. A run whose estimate alone exceeds a cap can never fit in one window (e.g. gpt-6-astra): it may start only in a fresh window (utilization <= fresh_window_max_pct), and is resumed after the reset when the limit cuts it (pre-registration v2).",
+      "start_if_five_hour_plus_est_lte": 90,
+      "start_if_seven_day_plus_est_lte": 95,
+      "kill_at": 95,
+      "fresh_window_max_pct": 10
+    },
+    "run-akun1": {
+      "_comment": "D13 (2026-11-13, PO): profile run for the akun1 lane of the extra phase only; start cap for the five-hour window raised from 90 to 100 so an Opus cell (estimate 70) can start at 25-30%. kill_at stays 95: such a run is likely cut and resumed.",
+      "start_if_five_hour_plus_est_lte": 100,
+      "start_if_seven_day_plus_est_lte": 95,
+      "kill_at": 95,
+      "fresh_window_max_pct": 10
+    }
+  },
+  "default_profile": "run",
+  "default_timeout_min": 90
+}

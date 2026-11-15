@@ -1,0 +1,43 @@
+{
+ "stage": "ulang-codex",
+ "seed": null,
+ "date": "2026-11-14",
+ "count": 2,
+ "cells": [
+  {
+   "id": "a-sol56-no",
+   "platform": "codex",
+   "model": "gpt-5.6-sol",
+   "arm": "none",
+   "setting": "core",
+   "rep": 1,
+   "repo_name": "bench-20261114-r-sol56-no-1",
+   "orch_model": "gpt-5.6-sol",
+   "roles_model": null,
+   "plugin": null,
+   "form": "lanewright",
+   "priority": true,
+   "est_5h_pct": 45,
+   "est_7d_pct": 5.4,
+   "replaces": "bench-20261111-a-sol56-no-1"
+  },
+  {
+   "id": "a-sol61-no",
+   "platform": "codex",
+   "model": "gpt-6.1-sol",
+   "arm": "none",
+   "setting": "core",
+   "rep": 3,
+   "repo_name": "bench-20261114-r-sol61-no-3",
+   "orch_model": "gpt-6.1-sol",
+   "roles_model": null,
+   "plugin": null,
+   "form": "lanewright",
+   "priority": false,
+   "est_5h_pct": 8,
+   "est_7d_pct": 0.96,
+   "replaces": "bench-20261112-a-sol61-no-3"
+  }
+ ],
+ "note": "D16: re-run of two arm-A Codex runs that delegated roles to claude -p; claude hidden from PATH"
+}

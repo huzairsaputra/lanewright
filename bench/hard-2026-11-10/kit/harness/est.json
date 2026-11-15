@@ -1,0 +1,74 @@
+{
+  "_comment": "Per-run estimates in percent of the subscription windows, upper end of plan section 9a item 4 (5 h window); the 7 d estimate = 5 h * seven_day_factor. Claude entries come from the plan; the Codex entries are PLACEHOLDERS (the plan gives none) and the Codex gate reads the Codex windows. Recalibrate after the pilot runs.",
+  "verified": false,
+  "seven_day_factor": 0.12,
+  "claude_core": {
+    "haiku": {
+      "none": 7,
+      "lanewright-portable": 7
+    },
+    "sonnet": {
+      "none": 28,
+      "lanewright-portable": 28
+    },
+    "opus": {
+      "none": 28,
+      "lanewright-portable": 41
+    }
+  },
+  "claude_extra": {
+    "S2": {
+      "lanewright": 28,
+      "scrumkit": 28
+    },
+    "S3": {
+      "lanewright": 70,
+      "scrumkit": 70
+    },
+    "S4": {
+      "lanewright": 41,
+      "scrumkit": 41
+    },
+    "S5": {
+      "lanewright": 17,
+      "scrumkit": 17
+    }
+  },
+  "claude_advisor": {
+    "_note": "Calibrated 2026-11-14 from the pilot (bench-20261116-p-s5a-{sk,lw}-1, account 1): S5A used 14 and 19 percent of the five-hour window (2 percent of the seven-day window each), with one orchestrator advisor call per run. S5A = 25 (measured plus margin). S2A has no pilot: S2 measured 19-21 in the extra phase plus about 5 for the advisor plus margin = 30.",
+    "verified": true,
+    "S5A": {
+      "lanewright": 25,
+      "scrumkit": 25
+    },
+    "S2A": {
+      "lanewright": 30,
+      "scrumkit": 30
+    }
+  },
+  "codex_placeholder": {
+    "none": 10,
+    "lanewright-portable": 10,
+    "_note": "placeholder, not from the plan"
+  },
+  "codex_core": {
+    "_note": "percent of the Codex 5 h window per run, from one pilot each on 2026-11-10: luna ~0, sol61 +7, sol56 43, astra +37 (not proportional to list price: Astra used 2.7M input tokens against 14.6M for sol56). Arm 'none' reuses the pack-arm value. Not verified: recalibrate after the data runs.",
+    "verified": false,
+    "luna": {
+      "none": 1,
+      "lanewright-portable": 1
+    },
+    "sol61": {
+      "none": 8,
+      "lanewright-portable": 8
+    },
+    "sol56": {
+      "none": 45,
+      "lanewright-portable": 45
+    },
+    "astra": {
+      "none": 40,
+      "lanewright-portable": 40
+    }
+  }
+}

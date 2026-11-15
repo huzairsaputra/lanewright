@@ -1,0 +1,46 @@
+{
+ "stage": "advisor-ulang",
+ "seed": 20261116,
+ "date": "20261116",
+ "matrix_sha256": "c31b94089320dedf62629a1da639d3694c535d4e00dfc98ae58b0b4b6c57932b",
+ "est_sha256": "dc3c1d5ad218a609e4f5278e3bf3130a54e33e782f1d2b188d25e3fd5ecb8e80",
+ "inconsistent": null,
+ "count": 2,
+ "cells": [
+  {
+   "id": "r-s2a-sk",
+   "platform": "claude",
+   "model": "claude-sonnet-5-5",
+   "arm": "scrumkit",
+   "setting": "S2A",
+   "rep": 1,
+   "repo_name": "bench-20261116-r-s2a-sk-1",
+   "orch_model": "claude-sonnet-5-5",
+   "roles_model": "claude-sonnet-5-5",
+   "plugin": "sk-roles-sonnet",
+   "form": "scrumkit",
+   "priority": false,
+   "est_5h_pct": 30,
+   "est_7d_pct": 3.6,
+   "advisor_model": "claude-opus-5-5"
+  },
+  {
+   "id": "r-s2a-lw",
+   "platform": "claude",
+   "model": "claude-sonnet-5-5",
+   "arm": "lanewright",
+   "setting": "S2A",
+   "rep": 1,
+   "repo_name": "bench-20261116-r-s2a-lw-1",
+   "orch_model": "claude-sonnet-5-5",
+   "roles_model": "claude-sonnet-5-5",
+   "plugin": "lw",
+   "form": "lanewright",
+   "priority": false,
+   "est_5h_pct": 30,
+   "est_7d_pct": 3.6,
+   "advisor_model": "claude-opus-5-5"
+  }
+ ],
+ "note": "A4: re-run of cells 0-1 without the ponytail plugin, after the 12 cells"
+}

@@ -1,0 +1,100 @@
+{
+  "_comment": "List prices, USD per million tokens (MTok). Notional only: subscriptions are not billed per token. Every entry with verified=false is a placeholder or an unconfirmed figure. Claude prices corrected per D14 (2026-11-14).",
+  "as_of": "2026-11-14",
+  "claude": {
+    "claude-opus-5-5": {
+      "input": 4,
+      "output": 20,
+      "cache_read": 0.2,
+      "cache_write_5m": 5,
+      "cache_write_1h": 8,
+      "verified": true,
+      "source": "official pricing page https://platform.claude.com/docs/en/about-claude/pricing, read 2026-11-14 (D14); unchanged by D14"
+    },
+    "claude-sonnet-5-5": {
+      "input": 2,
+      "output": 10,
+      "cache_read": 0.1,
+      "cache_write_5m": 2.5,
+      "cache_write_1h": 4,
+      "verified": true,
+      "source": "official pricing page https://platform.claude.com/docs/en/about-claude/pricing, read 2026-11-14 (D14); cache_read was 0.2 before D14"
+    },
+    "claude-haiku-5-5": {
+      "tier_threshold_tokens": 100000,
+      "tier_rule": "request prompt = input + cache read + cache write (per assistant message); <= threshold uses 'low', else 'high'",
+      "low": {
+        "input": 0.1,
+        "output": 0.5,
+        "cache_read": 0.01,
+        "cache_write_5m": 0.125,
+        "cache_write_1h": 0.2
+      },
+      "high": {
+        "input": 0.5,
+        "output": 2.5,
+        "cache_read": 0.05,
+        "cache_write_5m": 0.625,
+        "cache_write_1h": 1
+      },
+      "verified": true,
+      "source": "official pricing page https://platform.claude.com/docs/en/about-claude/pricing, read 2026-11-14 (D14); before D14 the high tier used the low-tier cache prices (placeholder)"
+    }
+  },
+  "codex": {
+    "gpt-6-luna": {
+      "input": 0.1,
+      "output": 0.5,
+      "cached_input": 0.01,
+      "long_context": {
+        "input": 0.2,
+        "output": 0.75,
+        "cached_input": 0.02
+      },
+      "verified": true,
+      "source": "OpenAI pricing page https://developers.openai.com/api/docs/pricing, fetched 2026-11-09 via WebFetch (summarized by a small model; re-check the page before pre-registration)",
+      "as_of": "2026-11-09"
+    },
+    "gpt-6.1-sol": {
+      "input": 2.0,
+      "output": 10.0,
+      "cached_input": 0.1,
+      "long_context": {
+        "input": 4.0,
+        "output": 15.0,
+        "cached_input": 0.2
+      },
+      "verified": true,
+      "source": "OpenAI pricing page https://developers.openai.com/api/docs/pricing, fetched 2026-11-09 via WebFetch (summarized by a small model; re-check the page before pre-registration)",
+      "as_of": "2026-11-09"
+    },
+    "gpt-5.6-sol": {
+      "input": 4.0,
+      "output": 20.0,
+      "cached_input": 0.4,
+      "long_context": {
+        "input": 8.0,
+        "output": 30.0,
+        "cached_input": 0.8
+      },
+      "promo_ends": "2026-11-30",
+      "verified": true,
+      "source": "OpenAI pricing page https://developers.openai.com/api/docs/pricing, fetched 2026-11-09 via WebFetch (summarized by a small model; re-check the page before pre-registration); promotional price, ends 2026-11-30 (normal 5/30 per earlier sources)",
+      "as_of": "2026-11-09"
+    },
+    "gpt-6-astra": {
+      "input": 10.0,
+      "output": 50.0,
+      "cached_input": 1.0,
+      "long_context": {
+        "input": 20.0,
+        "output": 75.0,
+        "cached_input": 2.0
+      },
+      "verified": true,
+      "source": "OpenAI pricing page https://developers.openai.com/api/docs/pricing, fetched 2026-11-09 via WebFetch (summarized by a small model; re-check the page before pre-registration)",
+      "as_of": "2026-11-09"
+    }
+  },
+  "codex_assumptions": "output_tokens is assumed to already include reasoning_output_tokens; cache_write_input_tokens is priced as plain input; cached_input_tokens is a subset of input_tokens; the long-context rate (more than 272K input tokens in ONE request) is NOT applied because turn.completed.usage sums several requests: only gpt-6.1-sol (500K window) can reach it, the other three have a 272K window; flag a run for manual review if gpt-6.1-sol input is very large"
+}
