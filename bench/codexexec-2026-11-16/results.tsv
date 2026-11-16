@@ -1,0 +1,9 @@
+run	model	status	use_in_analysis	started_utc	wall_seconds	dod_met_of_7	hidden_items_of_4	cost_usd_notional	input_tokens	cached_input_tokens	output_tokens	exit	role_processes	role_sandbox_policy	max_event_gap_min	util_5h_before	util_5h_after	util_7d_before	util_7d_after
+luna-lw-1	gpt-6-luna	ok	valid	2026-11-15T17:06:32Z	4475.0	5	1	0.3704	23388622	22765056	160893	0	18	workspace-write x18	0.52	34.0	0.0	55.0	59.0
+luna-lw-2	gpt-6-luna	ok	valid	2026-11-16T02:39:15Z	2860.9	4	1	0.3781	14981486	14568192	84258	0	10	workspace-write x10	0.84	0.0	3.0	62.0	63.0
+luna-lw-3	gpt-6-luna	ok	valid	2026-11-16T04:21:52Z	3380.2	3	1	0.2771	18088760	17619328	107808	0	14	workspace-write x14	0.5	33.0	41.0	67.0	69.0
+sol61-lw-2	gpt-6.1-sol	ok	valid	2026-11-16T03:28:00Z	3130.4	4	1	3.169	14891217	14458496	85788	0	12	workspace-write x12	1.41	3.0	33.0	63.0	67.0
+sol61-lw-3	gpt-6.1-sol	ok	valid	2026-11-16T05:19:09Z	2535.4	5	3	2.9205	12538263	12109184	85145	0	16	workspace-write x16	0.83	41.0	67.0	69.0	73.0
+sol61-lw-5	gpt-6.1-sol	ok	valid	2026-11-16T07:57:09Z	3238.5	5	3	2.9157	10885278	10418816	94103	0	14	workspace-write x14	0.56	0.0	28.0	77.0	81.0
+sol61-lw-1	gpt-6.1-sol	timeout	excluded: network outage on the machine	2026-11-15T18:22:14Z	5400.5	2	2	0.8267	1744157	1552256	28762	1	11	workspace-write x11	5.02	0.0	23.0	59.0	62.0
+sol61-lw-4	gpt-6.1-sol	cut-off-by-limit	excluded: cut off at 95% of the 5-hour quota window	2026-11-16T06:04:22Z	1892.3	2	2	0.9349	2049813	1813120	28024	1	11	workspace-write x11	0.4	67.0	95.0	73.0	77.0
