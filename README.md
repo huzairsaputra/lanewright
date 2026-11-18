@@ -11,6 +11,10 @@ Every role in its own lane, every handoff through a reviewed, CI-gated merge req
 <p align="center"><a href="https://www.agensi.io/r/HUZAIRSAPUTRA?to=/skills/lanewright-sprint-workflow-for-ai-coding-agent-teams"><img src="brand/agensi-badge.svg" height="34" alt="Lanewright: sprint workflow for AI coding agent teams on Agensi"></a></p>
 
 <p align="center">
+  <img src="brand/hero.gif" width="880" alt="How a Lanewright sprint works: the product owner approves the backlog, each role works in its own git worktree, an ownership check blocks a file outside the role's region, every item merges only after green CI and an independent review, and one integration merge request goes to the base branch on the product owner's approval.">
+</p>
+
+<p align="center">
   <img src="bench/img/overall-hero.svg" width="880" alt="Lanewright benchmarks, as measured, 73 runs from 6 to 14 Nov 2026. Definition of Done, consistent: in the fair benchmark 6 of 6 runs with the pack met every checked item against 3 of 6 without; in the hard benchmark review verdicts were missing in 9 of 21 runs without the pack and 2 of 21 with it, reports in 9 and 1; in the extra phase no Lanewright run missed its reports against 8 of 8 scrum-kit runs. Hidden acceptance tests, not consistent: the whole hidden suite passed in 3 of 21 runs without the pack and 4 of 21 with it, and in 4 of 8 scrum-kit and 6 of 8 Lanewright runs. Cost per passed item, not consistent: with gpt-5.6-sol it rose from $0.68 to $2.79 with the pack; lower with the pack for 3 of 7 models; scrum-kit cheaper per passed item in 3 of 4 extra-phase settings.">
 </p>
 
