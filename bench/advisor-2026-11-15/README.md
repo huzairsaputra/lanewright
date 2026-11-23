@@ -9,6 +9,10 @@ pre-registered before the first data run.
 
 ![Means and per-run values of the advisor trial and its comparators](advisor.png)
 
+**Update 23 Nov 2026:** the comparators (S5, S2, S3) were re-run on 18 to 22 Nov under the same conditions as the advisor
+runs. The re-run comparators are now the main analysis ([section below](#main-analysis-against-the-re-run-comparators));
+the tables and answers above, which use the 13 Nov comparators, are kept as a sensitivity check.
+
 ## Design
 
 - **Settings** (orchestrator model / role model / advisor):
@@ -48,7 +52,76 @@ D10 is the re-scoring of DoD item 1 described in the hard benchmark README. One 
 90 minutes); it is counted with its graded result. One run was invalid and was re-run (A6 under Deviations); the
 re-run is used. Re-runs are listed last in "Per run".
 
-## What it says, by hypothesis
+## Main analysis against the re-run comparators
+
+The 13 Nov comparators were not a clean comparison (other dates, two accounts and two lanes, the operator plugin in some
+role sessions). On 18 to 22 Nov we re-ran S5, S2 and S3 with both packs, 3 reps each (18 runs), on the same account and
+lane and without the plugin, the same conditions as the advisor runs. Two cells that looked wrong were re-run once
+each (A9, A13). Three reps and sometimes one: read as a direction, not significance.
+
+![Advisor runs against the re-run comparators, valid runs only](advisor-rerun.png)
+
+**Which runs count (A14).** A run is valid if the models actually used by the orchestrator and the role sessions match
+the setting (the harness checks this from the transcripts). 14 of the 18 comparator runs are valid. The four invalid ones
+and both re-runs are scrum-kit runs in which one role session ran on a different model than the plugin set (S3: Sonnet
+next to Opus; S5: Opus next to Sonnet); the orchestrator model was right in all six. They are listed below, not averaged,
+and not replaced. scrum-kit therefore has a single valid run in S3 and in S5: those two cells are shown as **n = 1**, a
+single run, with no mean and no difference read as a direction. The advisor-against-no-advisor comparison between packs
+(H10) is made on S2 only.
+
+| Setting | Pack | Runs | DoD (grader) | DoD (D10) | Hidden items | Per run | Cost per run | Advisor per run | Cost per passed item |
+|---|---|---|---|---|---|---|---|---|---|
+| S5 | scrum-kit | **n = 1** | 4 | 5 | 3 | 3 | $2.95 | - | $0.98 |
+| S5 | Lanewright | 3 | 5.0 | 5.7 | 3.0 | 2, 3, 4 | $3.00 | - | $1.00 |
+| **S5A** | scrum-kit | 3 | 2.0 | 2.3 | 1.7 | 3, 1, 1 | $2.63 | $0.41 | $1.58 |
+| **S5A** | Lanewright | 3 | 3.7 | 4.3 | 2.0 | 2, 3, 1 | $3.70 | $0.39 | $1.85 |
+| S2 | scrum-kit | 3 | 4.7 | 5.7 | 3.7 | 4, 4, 3 | $2.21 | - | $0.60 |
+| S2 | Lanewright | 3 | 6.0 | 7.0 | 4.0 | 4, 4, 4 | $3.74 | - | $0.94 |
+| **S2A** | scrum-kit | 3 | 5.0 | 6.0 | 4.0 | 4, 4, 4 | $2.67 | $0.00 | $0.67 |
+| **S2A** | Lanewright | 3 | 5.7 | 6.7 | 3.7 | 4, 3, 4 | $4.37 | $0.30 | $1.19 |
+| S3 | scrum-kit | **n = 1** | 4 | 5 | 3 | 3 | $9.04 | - | $3.01 |
+| S3 | Lanewright | 3 | 5.3 | 6.3 | 3.0 | 3, 2, 4 | $13.08 | - | $4.36 |
+
+- **H7, S5A passes more hidden items than S5: not supported.** Lanewright 3.0 to 2.0 (a difference of 1.0 items; an
+  exploratory bootstrap interval for the median pairwise difference is −2 to 0). scrum-kit: S5 has a single run (3 items)
+  against 1.7 for S5A; not read as a direction. DoD fell as well (Lanewright 5.0 to 3.7).
+- **H8, S5A costs less per passed item than S3, advisor included: supported with Lanewright, by being cheaper, not by
+  matching S3.** $4.36 to $1.85 (ratio 0.42, bootstrap interval 0.27 to 0.65) with fewer hidden items (3.0 to 2.0).
+  scrum-kit: S3 has a single run ($3.01) against $1.58; not read as a direction. S2 without an advisor stayed the cheapest
+  per passed item ($0.60 and $0.94).
+- **H9 (descriptive), advisor use:** unchanged, the advisor runs are the same. 8 calls in 12 runs, all from the
+  orchestrator, none from a role session, no errors; the advisor was 8.3% of their cost.
+- **H10 (descriptive), the advisor's effect by pack, on S2 only:** S2A against S2 is +0.3 items and +11% cost per passed
+  item with scrum-kit (no advisor call, so that is run-to-run variation) and −0.3 items and +27% with Lanewright. With
+  Lanewright S5A against S5 is −1.0 items and +85%; scrum-kit S5 is a single run. The advisor did not raise hidden items in
+  any readable pair and raised the cost per passed item in all of them; the differences sit inside the run-to-run spread
+  (S5 Lanewright: 2 to 4 items).
+
+**Invalid comparator runs** (one role session on another model; DoD and hidden items as graded, not averaged):
+
+| Run | Role sessions | Deviating model | DoD (grader / D10) | Hidden | Cost |
+|---|---|---|---|---|---|
+| S3 scrum-kit rep 1 | 14 | Sonnet | 5 / 6 | 4 | $6.11 |
+| S3 scrum-kit rep 3 | 21 | Sonnet | 4 / 5 | 2 | $9.25 |
+| S3 scrum-kit rep 1, re-run | 14 | Sonnet | 4 / 5 | 2 | $8.00 |
+| S5 scrum-kit rep 2 | 6 | Opus | 1 / 1 | 1 | $1.32 |
+| S5 scrum-kit rep 3 | 9 | Opus | 1 / 1 | 1 | $1.88 |
+| S5 scrum-kit rep 2, re-run | 16 | Opus | 4 / 5 | 2 | $3.02 |
+
+**A separate finding.** In 6 of the 8 scrum-kit runs in S3 and S5 (re-runs included) one role session ran on a different
+model than the pack's plugin sets; in 0 of the 9 Lanewright runs, and in 0 of the 3 scrum-kit S2 runs. We suspect the
+cause is that the orchestrator starts a role as a separate session with a plain prompt and so picks its model itself,
+instead of following the plugin. That is a suspicion; these data do not test it, and we state no cause beyond what the
+transcripts show. A change meant to fix this (per-role model profiles in scrum-kit 1.8.0) is tested in a separate
+experiment, not here.
+
+**Sensitivity.** With all 18 comparator cells and no model filter, no direction changes in H7 and H10 (Lanewright H7
+−1.0; S2 +0.3 and −0.3) or in H8 with Lanewright (ratio 0.42); scrum-kit S3 and S5 have 3 cells there and the same
+reading (H7 0.0, H8 ratio 0.58), but their main figures are single runs, so there is nothing to flip. With the 13 Nov
+comparators (the tables further up) the directions are the same for Lanewright (H7 −0.5, H8 ratio 0.61) and for
+scrum-kit (H7 +0.2, H8 0.57), with different sizes and different conditions.
+
+## What it says against the 13 Nov comparators (sensitivity)
 
 Three new runs and two comparator runs per cell on one task: a direction, not significance.
 
@@ -119,10 +192,17 @@ The deviations of the hard benchmark and its extra phase still hold where they a
   no other agent process running; the re-run is used. Both scored the same, DoD 1 and 1 hidden item. The original, for
   reference: $1.85, one advisor call, 13 minutes. Data runs no longer share the machine with other agent work.
 
+- **A7, A9, A13, A14 (comparators re-run; invalid runs):** the comparators were re-run under the advisor runs' conditions
+  (A7). Two scrum-kit cells that failed the model check were re-run once each (A9, A13); both failed it again. Invalid
+  runs are not averaged and not replaced (A14), scrum-kit S3 and S5 are reported as single runs, and one sensitivity table
+  keeps all 18 cells. No harness, grader, task or prompt changed.
+
 ## Limits
 
 - One Go task, 3 runs per new cell and 2 per comparator. S5's run-to-run spread is larger than every difference above.
-- The comparators ran one to two days earlier, on two accounts in two parallel lanes, and some of their role sessions
+- The main analysis uses valid runs only: scrum-kit has one valid run in S3 and one in S5, so those cells give no mean, no
+  difference and no comparison between packs. Bootstrap intervals come from 3 runs per group and are exploratory.
+- The 13 Nov comparators (sensitivity) ran one to two days earlier, on two accounts in two parallel lanes, and some of their role sessions
   (S5 1 of 4 runs, S2 1 of 4, S3 3 of 4) had the operator plugin of D15. The advisor runs ran on one account in one lane
   without it.
 - The advisor tool is in beta. Claude Code offers no setting for how often it is consulted, and in this workflow it was
