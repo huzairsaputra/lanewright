@@ -1,0 +1,98 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 880 588" width="880" height="588" role="img" aria-label="Paritas isi PDF: Go lulus semua kasus di kedua penilai; Rust lulus semua di penilai pypdf tetapi gagal lima kasus di penilai pdftotext karena sel tabel menempel; dua rentang ditolak dengan benar di semua">
+<style>
+  .bg{fill:#FFFFFF} .fg{fill:#111111} .mu{fill:#6B6B6B} .ln{stroke:#E3E3E3}
+  .mk{stroke:#111111} .tile{fill:#F5F5F5} .ref{fill:#9A9A9A}
+  .go{fill:#257de0} .rs{fill:#f47230} .goa{fill:#257de0} .rsa{fill:#f47230}
+  .good{fill:#0a8a1f} .crit{fill:#dc3c3d} .wh{fill:#FFFFFF;stroke:#FFFFFF}
+  text{font-family:Inter,'Helvetica Neue',Arial,sans-serif}
+  @media (prefers-color-scheme: dark){
+    .bg{fill:#111111} .fg{fill:#F2F2F2} .mu{fill:#9A9A9A} .ln{stroke:#2C2C2C}
+    .mk{stroke:#F2F2F2} .tile{fill:#1C1C1C} .ref{fill:#6B6B6B}
+    .go{fill:#338ced} .rs{fill:#e76624} .goa{fill:#338ced} .rsa{fill:#e76624}
+    .good{fill:#0aac23} .crit{fill:#eb6263} .wh{fill:#111111;stroke:#111111}
+  }
+</style>
+<rect class="bg" width="880" height="588" rx="12"/>
+<line class="mk" x1="37.5" y1="30.5" x2="37.5" y2="48.5" stroke-width="4.5" stroke-linecap="round"/><line class="mk" x1="37.5" y1="48.5" x2="51.5" y2="48.5" stroke-width="4.5" stroke-linecap="round"/><line class="mk" x1="44.5" y1="30.5" x2="44.5" y2="42.5" stroke-width="1.5" stroke-linecap="round"/><line class="mk" x1="51.5" y1="30.5" x2="51.5" y2="42.5" stroke-width="1.5" stroke-linecap="round"/><text x="76" y="52" class="fg" font-size="24" font-weight="700" text-anchor="start">Isi PDF sama dengan aslinya, tetapi satu penilai tidak setuju</text><text x="76" y="76" class="mu" font-size="14" font-weight="400" text-anchor="start">Tiga cara membaca teks PDF, delapan kasus uji. Dilaporkan berdampingan, tanpa memilih satu angka utama.</text>
+<circle class="go" cx="222" cy="116" r="7"/>
+<text x="238" y="121" class="fg" font-size="15" font-weight="700" text-anchor="start">Go</text>
+<text x="238" y="139" class="mu" font-size="12" font-weight="400" text-anchor="start">kedua penilai</text>
+<circle class="rs" cx="442" cy="116" r="7"/>
+<text x="458" y="121" class="fg" font-size="15" font-weight="700" text-anchor="start">Rust</text>
+<text x="458" y="139" class="mu" font-size="12" font-weight="400" text-anchor="start">penilai pypdf</text>
+<circle class="rs" cx="662" cy="116" r="7"/>
+<text x="678" y="121" class="fg" font-size="15" font-weight="700" text-anchor="start">Rust</text>
+<text x="678" y="139" class="mu" font-size="12" font-weight="400" text-anchor="start">penilai pdftotext</text>
+<rect class="tile" x="20" y="152" width="840" height="40" rx="6"/>
+<text x="36" y="177" class="fg" font-size="14" font-weight="700" text-anchor="start">C1</text>
+<text x="76" y="177" class="mu" font-size="13" font-weight="400" text-anchor="start">asli 3 halaman</text>
+<circle class="good" cx="222" cy="172" r="10"/><path class="wh" d="M217 172 L220.5 176 L227 168" fill="none" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="242" y="177" class="fg" font-size="13" font-weight="400" text-anchor="start">0 selisih</text>
+<circle class="good" cx="442" cy="172" r="10"/><path class="wh" d="M437 172 L440.5 176 L447 168" fill="none" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="462" y="177" class="fg" font-size="13" font-weight="400" text-anchor="start">0 selisih</text>
+<circle class="crit" cx="662" cy="172" r="10"/><path class="wh" d="M658 168 L666 176 M666 168 L658 176" fill="none" stroke-width="2.2" stroke-linecap="round"/>
+<text x="682" y="177" class="fg" font-size="13" font-weight="700" text-anchor="start">60 entri hilang</text>
+<text x="36" y="217" class="fg" font-size="14" font-weight="700" text-anchor="start">C2</text>
+<text x="76" y="217" class="mu" font-size="13" font-weight="400" text-anchor="start">asli 5 halaman</text>
+<circle class="good" cx="222" cy="212" r="10"/><path class="wh" d="M217 212 L220.5 216 L227 208" fill="none" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="242" y="217" class="fg" font-size="13" font-weight="400" text-anchor="start">0 selisih</text>
+<circle class="good" cx="442" cy="212" r="10"/><path class="wh" d="M437 212 L440.5 216 L447 208" fill="none" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="462" y="217" class="fg" font-size="13" font-weight="400" text-anchor="start">0 selisih</text>
+<circle class="crit" cx="662" cy="212" r="10"/><path class="wh" d="M658 208 L666 216 M666 208 L658 216" fill="none" stroke-width="2.2" stroke-linecap="round"/>
+<text x="682" y="217" class="fg" font-size="13" font-weight="700" text-anchor="start">420 entri hilang</text>
+<rect class="tile" x="20" y="232" width="840" height="40" rx="6"/>
+<text x="36" y="257" class="fg" font-size="14" font-weight="700" text-anchor="start">C3</text>
+<text x="76" y="257" class="mu" font-size="13" font-weight="400" text-anchor="start">asli 35 halaman</text>
+<circle class="good" cx="222" cy="252" r="10"/><path class="wh" d="M217 252 L220.5 256 L227 248" fill="none" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="242" y="257" class="fg" font-size="13" font-weight="400" text-anchor="start">0 selisih</text>
+<circle class="good" cx="442" cy="252" r="10"/><path class="wh" d="M437 252 L440.5 256 L447 248" fill="none" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="462" y="257" class="fg" font-size="13" font-weight="400" text-anchor="start">0 selisih</text>
+<circle class="crit" cx="662" cy="252" r="10"/><path class="wh" d="M658 248 L666 256 M666 248 L658 256" fill="none" stroke-width="2.2" stroke-linecap="round"/>
+<text x="682" y="257" class="fg" font-size="13" font-weight="700" text-anchor="start">2.052 entri hilang</text>
+<text x="36" y="297" class="fg" font-size="14" font-weight="700" text-anchor="start">C4</text>
+<text x="76" y="297" class="mu" font-size="13" font-weight="400" text-anchor="start">asli 69 halaman</text>
+<circle class="good" cx="222" cy="292" r="10"/><path class="wh" d="M217 292 L220.5 296 L227 288" fill="none" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="242" y="297" class="fg" font-size="13" font-weight="400" text-anchor="start">0 selisih</text>
+<circle class="good" cx="442" cy="292" r="10"/><path class="wh" d="M437 292 L440.5 296 L447 288" fill="none" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="462" y="297" class="fg" font-size="13" font-weight="400" text-anchor="start">0 selisih</text>
+<circle class="crit" cx="662" cy="292" r="10"/><path class="wh" d="M658 288 L666 296 M666 288 L658 296" fill="none" stroke-width="2.2" stroke-linecap="round"/>
+<text x="682" y="297" class="fg" font-size="13" font-weight="700" text-anchor="start">14.364 entri hilang</text>
+<rect class="tile" x="20" y="312" width="840" height="40" rx="6"/>
+<text x="36" y="337" class="fg" font-size="14" font-weight="700" text-anchor="start">C5</text>
+<text x="76" y="337" class="mu" font-size="13" font-weight="400" text-anchor="start">hasil kosong</text>
+<circle class="good" cx="222" cy="332" r="10"/><path class="wh" d="M217 332 L220.5 336 L227 328" fill="none" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="242" y="337" class="fg" font-size="13" font-weight="400" text-anchor="start">0 selisih</text>
+<circle class="good" cx="442" cy="332" r="10"/><path class="wh" d="M437 332 L440.5 336 L447 328" fill="none" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="462" y="337" class="fg" font-size="13" font-weight="400" text-anchor="start">0 selisih</text>
+<circle class="good" cx="662" cy="332" r="10"/><path class="wh" d="M657 332 L660.5 336 L667 328" fill="none" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="682" y="337" class="fg" font-size="13" font-weight="400" text-anchor="start">0 selisih</text>
+<text x="36" y="377" class="fg" font-size="14" font-weight="700" text-anchor="start">C12</text>
+<text x="76" y="377" class="mu" font-size="13" font-weight="400" text-anchor="start">asli 5 halaman</text>
+<circle class="good" cx="222" cy="372" r="10"/><path class="wh" d="M217 372 L220.5 376 L227 368" fill="none" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="242" y="377" class="fg" font-size="13" font-weight="400" text-anchor="start">0 selisih</text>
+<circle class="good" cx="442" cy="372" r="10"/><path class="wh" d="M437 372 L440.5 376 L447 368" fill="none" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="462" y="377" class="fg" font-size="13" font-weight="400" text-anchor="start">0 selisih</text>
+<circle class="crit" cx="662" cy="372" r="10"/><path class="wh" d="M658 368 L666 376 M666 368 L658 376" fill="none" stroke-width="2.2" stroke-linecap="round"/>
+<text x="682" y="377" class="fg" font-size="13" font-weight="700" text-anchor="start">240 entri hilang</text>
+<rect class="tile" x="20" y="392" width="840" height="40" rx="6"/>
+<text x="36" y="417" class="fg" font-size="14" font-weight="700" text-anchor="start">C9</text>
+<text x="76" y="417" class="mu" font-size="13" font-weight="400" text-anchor="start">rentang ditolak</text>
+<circle class="good" cx="222" cy="412" r="10"/><path class="wh" d="M217 412 L220.5 416 L227 408" fill="none" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="242" y="417" class="fg" font-size="13" font-weight="400" text-anchor="start">ditolak benar</text>
+<circle class="good" cx="442" cy="412" r="10"/><path class="wh" d="M437 412 L440.5 416 L447 408" fill="none" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="462" y="417" class="fg" font-size="13" font-weight="400" text-anchor="start">ditolak benar</text>
+<circle class="good" cx="662" cy="412" r="10"/><path class="wh" d="M657 412 L660.5 416 L667 408" fill="none" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="682" y="417" class="fg" font-size="13" font-weight="400" text-anchor="start">ditolak benar</text>
+<text x="36" y="457" class="fg" font-size="14" font-weight="700" text-anchor="start">C10</text>
+<text x="76" y="457" class="mu" font-size="13" font-weight="400" text-anchor="start">rentang ditolak</text>
+<circle class="good" cx="222" cy="452" r="10"/><path class="wh" d="M217 452 L220.5 456 L227 448" fill="none" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="242" y="457" class="fg" font-size="13" font-weight="400" text-anchor="start">ditolak benar</text>
+<circle class="good" cx="442" cy="452" r="10"/><path class="wh" d="M437 452 L440.5 456 L447 448" fill="none" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="462" y="457" class="fg" font-size="13" font-weight="400" text-anchor="start">ditolak benar</text>
+<circle class="good" cx="662" cy="452" r="10"/><path class="wh" d="M657 452 L660.5 456 L667 448" fill="none" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="682" y="457" class="fg" font-size="13" font-weight="400" text-anchor="start">ditolak benar</text>
+<rect class="tile" x="28" y="488" width="824" height="84" rx="10"/>
+<text x="46" y="514" class="fg" font-size="13" font-weight="400" text-anchor="start">pdftotext menempelkan isi sel tabel Rust tanpa spasi. Tanpa spasi, teksnya identik di 6 dari 6 kasus PDF;</text>
+<text x="46" y="534" class="fg" font-size="13" font-weight="400" text-anchor="start">pypdf, MuPDF, dan pemeriksaan visual melihat tabel yang sama. Penyebab pastinya belum diketahui.</text>
+<text x="46" y="556" class="mu" font-size="12" font-weight="400" text-anchor="start">Satu entri = satu jam masuk atau pulang seorang pegawai pada satu tanggal. Jumlah halaman dicatat, tidak dinilai.</text>
+</svg>

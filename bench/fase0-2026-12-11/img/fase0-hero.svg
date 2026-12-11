@@ -1,0 +1,47 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 880 448" width="880" height="448" role="img" aria-label="Fase 0: Go 10,4 menit, 0,67 dolar, 35 giliran; Rust 27,2 menit, 1,10 dolar, 56 giliran; keduanya selesai tanpa intervensi; isi PDF sama dengan aslinya menurut pypdf untuk Go dan Rust, sedangkan penilai pdftotext tidak setuju untuk Rust">
+<style>
+  .bg{fill:#FFFFFF} .fg{fill:#111111} .mu{fill:#6B6B6B} .ln{stroke:#E3E3E3}
+  .mk{stroke:#111111} .tile{fill:#F5F5F5} .ref{fill:#9A9A9A}
+  .go{fill:#257de0} .rs{fill:#f47230} .goa{fill:#257de0} .rsa{fill:#f47230}
+  .good{fill:#0a8a1f} .crit{fill:#dc3c3d} .wh{fill:#FFFFFF;stroke:#FFFFFF}
+  text{font-family:Inter,'Helvetica Neue',Arial,sans-serif}
+  @media (prefers-color-scheme: dark){
+    .bg{fill:#111111} .fg{fill:#F2F2F2} .mu{fill:#9A9A9A} .ln{stroke:#2C2C2C}
+    .mk{stroke:#F2F2F2} .tile{fill:#1C1C1C} .ref{fill:#6B6B6B}
+    .go{fill:#338ced} .rs{fill:#e76624} .goa{fill:#338ced} .rsa{fill:#e76624}
+    .good{fill:#0aac23} .crit{fill:#eb6263} .wh{fill:#111111;stroke:#111111}
+  }
+</style>
+<rect class="bg" width="880" height="448" rx="12"/>
+<line class="mk" x1="37.5" y1="30.5" x2="37.5" y2="48.5" stroke-width="4.5" stroke-linecap="round"/><line class="mk" x1="37.5" y1="48.5" x2="51.5" y2="48.5" stroke-width="4.5" stroke-linecap="round"/><line class="mk" x1="44.5" y1="30.5" x2="44.5" y2="42.5" stroke-width="1.5" stroke-linecap="round"/><line class="mk" x1="51.5" y1="30.5" x2="51.5" y2="42.5" stroke-width="1.5" stroke-linecap="round"/><text x="76" y="52" class="fg" font-size="24" font-weight="700" text-anchor="start">Fase 0: agen mem-port satu laporan PDF ke Go dan Rust</text><text x="76" y="76" class="mu" font-size="14" font-weight="400" text-anchor="start">Claude Sonnet 5.5 di Claude Code, data sintetik, 8 kasus uji. Run bersih, n=1 per target.</text>
+<rect class="tile" x="28" y="104" width="400" height="236" rx="10"/>
+<rect class="go" x="28" y="104" width="8" height="236" rx="4"/>
+<text x="56" y="142" class="fg" font-size="24" font-weight="700" text-anchor="start">Go</text>
+<text x="56" y="164" class="mu" font-size="13" font-weight="400" text-anchor="start">laravel/go v0.3.0, maroto v2.4.4</text>
+<text x="56" y="222" class="fg" font-size="32" font-weight="700" text-anchor="start">10,4</text>
+<text x="56" y="244" class="mu" font-size="12" font-weight="400" text-anchor="start">menit (waktu aktif)</text>
+<text x="180" y="222" class="fg" font-size="32" font-weight="700" text-anchor="start">$0,67</text>
+<text x="180" y="244" class="mu" font-size="12" font-weight="400" text-anchor="start">biaya menurut CLI</text>
+<text x="304" y="222" class="fg" font-size="32" font-weight="700" text-anchor="start">35</text>
+<text x="304" y="244" class="mu" font-size="12" font-weight="400" text-anchor="start">giliran agen</text>
+<line class="ln" x1="56" y1="262" x2="400" y2="262" stroke-width="1"/>
+<text x="56" y="286" class="fg" font-size="13" font-weight="400" text-anchor="start">0 intervensi manusia, selesai normal</text>
+<text x="56" y="308" class="mu" font-size="12" font-weight="400" text-anchor="start">run 1: 20,4 mnt, $0,78, 41 giliran (tercemar, lihat catatan)</text>
+<rect class="tile" x="452" y="104" width="400" height="236" rx="10"/>
+<rect class="rs" x="452" y="104" width="8" height="236" rx="4"/>
+<text x="480" y="142" class="fg" font-size="24" font-weight="700" text-anchor="start">Rust</text>
+<text x="480" y="164" class="mu" font-size="13" font-weight="400" text-anchor="start">laravel-rust v0.3.0, printpdf 0.13.1</text>
+<text x="480" y="222" class="fg" font-size="32" font-weight="700" text-anchor="start">27,2</text>
+<text x="480" y="244" class="mu" font-size="12" font-weight="400" text-anchor="start">menit (waktu aktif)</text>
+<text x="604" y="222" class="fg" font-size="32" font-weight="700" text-anchor="start">$1,10</text>
+<text x="604" y="244" class="mu" font-size="12" font-weight="400" text-anchor="start">biaya menurut CLI</text>
+<text x="728" y="222" class="fg" font-size="32" font-weight="700" text-anchor="start">56</text>
+<text x="728" y="244" class="mu" font-size="12" font-weight="400" text-anchor="start">giliran agen</text>
+<line class="ln" x1="480" y1="262" x2="824" y2="262" stroke-width="1"/>
+<text x="480" y="286" class="fg" font-size="13" font-weight="400" text-anchor="start">0 intervensi manusia, selesai normal</text>
+<text x="480" y="308" class="mu" font-size="12" font-weight="400" text-anchor="start">run 1: 38,4 mnt, $1,71, 54 giliran (tercemar, lihat catatan)</text>
+<rect class="tile" x="28" y="356" width="824" height="48" rx="10"/>
+<circle class="good" cx="54" cy="380" r="10"/><path class="wh" d="M49 380 L52.5 384 L59 376" fill="none" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="76" y="385" class="fg" font-size="14" font-weight="400" text-anchor="start">Isi PDF sama dengan aslinya (Go: kedua penilai; Rust: tidak di pdftotext, lihat gambar 2). 2 rentang ditolak benar.</text>
+<text x="28" y="432" class="mu" font-size="12" font-weight="400" text-anchor="start">Angka biaya dari CLI (harga daftar), bukan tagihan. Run 1 kemasukan instruksi pengguna global; run 2 bersih. Deskriptif, bukan perbandingan.</text>
+</svg>
