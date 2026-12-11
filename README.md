@@ -134,6 +134,8 @@ Claude costs in both were corrected on 14 Nov 2026 after a price-table error (So
 
 **`codex exec` mode (16 Nov 2026):** a new execution mode where each role is its own `codex exec` process, on the same hard task, six valid cells with two Codex models (descriptive only, not a release). It cost roughly 3 to 6 times more and took about 3 times longer than one session per role, with no clearly better score at three runs per model. A first attempt was thrown away because the child sandbox was silently disabled and every role ran read-only: [`bench/codexexec-2026-11-16/`](bench/codexexec-2026-11-16/README.md).
 
+**Phase 0 of a migration study (11 Dec 2026):** an agent ported one PDF report unit of an attendance app to Go and to Rust, on synthetic data, 8 test cases, two sets of runs (the first was contaminated by a user-level instruction file, the second clean). Descriptive only, one run per target, no ranking. In the clean set Go took 10.4 minutes and Rust 27.2, at $0.67 and $1.10 by the CLI's list-price estimate. Both PDFs held the same content as the original by two of three text-extraction checks; the third (`pdftotext`) glued the Rust table cells together for an unknown reason, and both results are reported side by side: [`bench/fase0-2026-12-11/`](bench/fase0-2026-12-11/README.md) (written in Indonesian).
+
 **How many runs failed?** A tally of every run that was asked to deliver a whole job with the pack, and
 how each ended (22 runs, 20 finished, 2 stopped where a human decides, 1 interrupted by a usage limit and
 resumed), with what the tally does not show: [`bench/runs-with-the-pack.md`](bench/runs-with-the-pack.md).
