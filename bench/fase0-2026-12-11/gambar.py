@@ -115,10 +115,10 @@ def paritas():
             b.append(text(x + 30, y + 25, v, "fg" if good else "fg", 13, 400 if good else 700))
     yb = y0 + len(rows) * 40 + 16
     b.append(f'<rect class="tile" x="28" y="{yb}" width="824" height="84" rx="10"/>')
-    b.append(text(46, yb + 26, "pdftotext menempelkan isi sel tabel Rust tanpa spasi. Tanpa spasi, teksnya identik di 6 dari 6 kasus PDF;", size=13))
-    b.append(text(46, yb + 46, "pypdf, MuPDF, dan pemeriksaan visual melihat tabel yang sama. Penyebab pastinya belum diketahui.", size=13))
+    b.append(text(46, yb + 26, "pdftotext memakai teks pengganti /ActualText dari printpdf (tanpa spasi antar sel) dan terganggu kerning di sekitar spasi.", size=13))
+    b.append(text(46, yb + 46, "Pada salinan tanpa keduanya pdftotext lulus 6 dari 6 kasus PDF; pypdf, MuPDF, dan mata melihat tabel yang sama.", size=13))
     b.append(text(46, yb + 68, "Satu entri = satu jam masuk atau pulang seorang pegawai pada satu tanggal. Jumlah halaman dicatat, tidak dinilai.", "mu", 12))
-    return svg(880, yb + 100, "\n".join(b), "Paritas isi PDF: Go lulus semua kasus di kedua penilai; Rust lulus semua di penilai pypdf tetapi gagal lima kasus di penilai pdftotext karena sel tabel menempel; dua rentang ditolak dengan benar di semua")
+    return svg(880, yb + 100, "\n".join(b), "Paritas isi PDF: Go lulus semua kasus di kedua penilai; Rust lulus semua di penilai pypdf tetapi gagal lima kasus di penilai pdftotext karena sel tabel menempel (penanda ActualText printpdf); dua rentang ditolak dengan benar di semua")
 
 
 def bars(x, y, vals, scale, kcls, fmt, bh=22, gap=14, lab_w=0):

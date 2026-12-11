@@ -1,4 +1,4 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 880 588" width="880" height="588" role="img" aria-label="Paritas isi PDF: Go lulus semua kasus di kedua penilai; Rust lulus semua di penilai pypdf tetapi gagal lima kasus di penilai pdftotext karena sel tabel menempel; dua rentang ditolak dengan benar di semua">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 880 588" width="880" height="588" role="img" aria-label="Paritas isi PDF: Go lulus semua kasus di kedua penilai; Rust lulus semua di penilai pypdf tetapi gagal lima kasus di penilai pdftotext karena sel tabel menempel (penanda ActualText printpdf); dua rentang ditolak dengan benar di semua">
 <style>
   .bg{fill:#FFFFFF} .fg{fill:#111111} .mu{fill:#6B6B6B} .ln{stroke:#E3E3E3}
   .mk{stroke:#111111} .tile{fill:#F5F5F5} .ref{fill:#9A9A9A}
@@ -92,7 +92,7 @@
 <circle class="good" cx="662" cy="452" r="10"/><path class="wh" d="M657 452 L660.5 456 L667 448" fill="none" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
 <text x="682" y="457" class="fg" font-size="13" font-weight="400" text-anchor="start">ditolak benar</text>
 <rect class="tile" x="28" y="488" width="824" height="84" rx="10"/>
-<text x="46" y="514" class="fg" font-size="13" font-weight="400" text-anchor="start">pdftotext menempelkan isi sel tabel Rust tanpa spasi. Tanpa spasi, teksnya identik di 6 dari 6 kasus PDF;</text>
-<text x="46" y="534" class="fg" font-size="13" font-weight="400" text-anchor="start">pypdf, MuPDF, dan pemeriksaan visual melihat tabel yang sama. Penyebab pastinya belum diketahui.</text>
+<text x="46" y="514" class="fg" font-size="13" font-weight="400" text-anchor="start">pdftotext memakai teks pengganti /ActualText dari printpdf (tanpa spasi antar sel) dan terganggu kerning di sekitar spasi.</text>
+<text x="46" y="534" class="fg" font-size="13" font-weight="400" text-anchor="start">Pada salinan tanpa keduanya pdftotext lulus 6 dari 6 kasus PDF; pypdf, MuPDF, dan mata melihat tabel yang sama.</text>
 <text x="46" y="556" class="mu" font-size="12" font-weight="400" text-anchor="start">Satu entri = satu jam masuk atau pulang seorang pegawai pada satu tanggal. Jumlah halaman dicatat, tidak dinilai.</text>
 </svg>

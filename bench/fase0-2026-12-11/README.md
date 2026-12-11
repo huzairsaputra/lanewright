@@ -50,11 +50,18 @@ Halaman (dicatat, tidak dinilai; asli / Go / Rust), run 2: C1 3/2/1, C2 5/4/2, C
 
 ![Paritas isi PDF menurut tiga penilai](img/fase0-paritas.svg)
 
-## 4. Penyelidikan penyebab (Rust, pdftotext)
-- Struktur PDF berbeda: Rust (printpdf) menulis satu operasi teks per baris dengan font Type0/Identity-H dan jarak antar kolom berupa kerning besar dalam satu `TJ`; aplikasi asli (dompdf) dan Go (maroto) memakai font Type1 standar dan satu blok teks per sel.
-- Lebar glyph di PDF Rust benar (cocok dengan font tersemat).
-- Tiga dugaan diuji pada salinan PDF dan semuanya gugur (sel tetap menempel): memecah kerning menjadi posisi teks mutlak, memecah tiap segmen menjadi blok teks sendiri (dengan pemilihan font diulang), dan mengubah lebar glyph.
-- **Penyebab pastinya belum diketahui.** Faktor yang tersisa dan belum diuji: jenis font. Hanya `pdftotext` yang diuji, bukan penampil PDF sungguhan, jadi dampak pada salin-tempel dan pencarian belum terbukti.
+## 4. Penyebab selisih pdftotext pada Rust (ditemukan 11 Des, sesudah run)
+Dua sebab, dibuktikan dengan mengubah **salinan** PDF (PDF asli dan kode agen tidak disentuh) lalu menilai ulang dengan penilai beku `parity.py`:
+1. **Penanda `/ActualText` pada tiap baris tabel (sebab utama).** printpdf 0.13.1 membungkus tiap run teks HTML dengan `/ActualText`, supaya salin-tempel dan aksesibilitas memakai teks run. Untuk baris tabel isinya teks seluruh baris tanpa spasi antar sel. `pdftotext` mengeluarkan teks pengganti itu; pypdf mengabaikannya, itu sebabnya dua pembaca berbeda. Kode agen tidak menyebut `ActualText` dan memakai opsi simpan bawaan pustaka.
+2. **Dua kerning positif mengapit satu spasi (sebab kecil, hanya baris judul).** Dua kata di judul menempel; membuang salah satu kerning sudah memisahkannya. Mengapa xpdf bereaksi begitu belum diketahui.
+
+| Salinan PDF Rust | Hasil penilai `parity.py` (pdftotext 4.00), run 1 dan run 2 sama |
+|---|---|
+| Asli | C1, C2, C3, C4, C12 gagal (60 sampai 14.364 entri hilang); C5 lulus |
+| Tanpa span `ActualText` | 0 hilang dan urutan sama, tetapi judul masih beda |
+| Tanpa span dan tanpa kerning di sekitar spasi | semua kasus lulus |
+
+**Batas.** Hanya pdftotext 4.00 yang diuji ulang; poppler, MuPDF, dan penampil PDF sungguhan tidak, jadi dampak pada salin-tempel dan pencarian belum terbukti. Penghapusan dengan pola teks adalah alat uji, bukan perbaikan yang diusulkan; perbaikan sebenarnya tidak diuji. Tidak ada angka atau klaim di atas yang diubah: penilai praregistrasi tetap gagal pada PDF Rust asli.
 
 ![Waktu agen dan jumlah query](img/fase0-efisiensi.svg)
 
@@ -81,4 +88,4 @@ Run 1: Go C4 6,39 dtk, Rust C4 2,56 dtk (kasus lain di bawah 2 dtk). Memori punc
 **`cargo test` Rust:** run 1 punya satu tes unit rentang tanggal yang lulus (ditulis agen, dijalankan sesudah run). Agen run 2 menulis nol tes unit; satu-satunya tes dari kerangka gagal karena butuh server MySQL yang tidak ada di kontainer uji (kegagalan lingkungan).
 
 ## 6. Batas
-n=1 per target dan per run, satu model, satu mesin, data sintetik, satu unit kecil. Run paralel saling memengaruhi waktu kompilasi. Biaya adalah angka CLI. Memori adalah batas bawah hasil cuplikan. Tidak ada klaim bahwa hasil ini berlaku untuk aplikasi atau model lain.
+n=1 per target dan per run, satu model, satu mesin, data sintetik, satu unit kecil. Run paralel saling memengaruhi waktu kompilasi. Biaya adalah angka CLI. Memori adalah batas bawah hasil cuplikan. Tidak ada klaim bahwa hasil ini berlaku untuk aplikasi atau model lain. Penyebab pada bagian 4 hanya diuji dengan satu alat ekstraksi.
