@@ -1,0 +1,57 @@
+scrum-kit v1.5.0 (cbb7f99) copy B for the cause experiment (A15 draft); NOT a release.
+Base = sk-roles-sonnet (model: sonnet in agents/*.md). Behavioural change: dispatch commands carry
+--model <model> --effort <effort> (effort medium) plus one sentence making both mandatory.
+Changed files: 4
+
+--- a/agents/code-reviewer.md
++++ b/agents/code-reviewer.md
+@@ -2,7 +2,7 @@
+ name: code-reviewer
+ description: Peninjau kode independen untuk gate Definition of Done. Meninjau diff atau MR terhadap DoD, konvensi stack, dan kontrak API, lalu memberi putusan BERSIH atau TIDAK BERSIH dengan temuan bertingkat BLOKER, MAYOR, MINOR, INFO. Tanpa hak tulis; perbaikan dikerjakan agen pemilik wilayah.
+ tools: Read, Glob, Grep, Bash
+-model: opus
++model: sonnet
+ ---
+ 
+ # code-reviewer
+--- a/agents/security-auditor.md
++++ b/agents/security-auditor.md
+@@ -2,7 +2,7 @@
+ name: security-auditor
+ description: Auditor keamanan aplikasi. Mengaudit autentikasi/otorisasi, token/sesi, hashing dan enkripsi data, API security (IDOR, unggahan, injeksi, rate limiting, CORS, kebocoran galat), serta menilai hasil uji beban. Menghasilkan temuan, bukan tambalan; tidak menulis kode aplikasi.
+ tools: Read, Write, Glob, Grep, Bash, WebFetch, WebSearch, TodoWrite
+-model: opus
++model: sonnet
+ ---
+ 
+ # security-auditor
+--- a/commands/sprint.md
++++ b/commands/sprint.md
+@@ -16,8 +16,9 @@
+ Catatan: `claude -p --agent scrum-kit:<agen>` menjawab agen "not found" bila plugin ini tidak
+ terpasang untuk CLI (mis. sesi ini memuat plugin lewat `--plugin-dir`). Ulangi dengan plugin
+ ditambahkan dan `CLAUDE_CODE_SIMPLE` dibuang dari lingkungan:
+-`env -u ANTHROPIC_API_KEY -u CLAUDE_CODE_SIMPLE claude -p --plugin-dir "${CLAUDE_PLUGIN_ROOT}" --agent scrum-kit:<agen> --permission-mode auto "<prompt>"`.
++`env -u ANTHROPIC_API_KEY -u CLAUDE_CODE_SIMPLE claude -p --plugin-dir "${CLAUDE_PLUGIN_ROOT}" --agent scrum-kit:<agen> --model <model> --effort <effort> --permission-mode auto "<prompt>"`.
+ Masih gagal → pakai tool agen milik host (Agent/subagen) bila ada, dan catat di ringkasan sprint.
++`<model>` dan `<effort>` wajib ada pada setiap dispatch: `<model>` = nilai `model:` di frontmatter `agents/<agen>.md`, `<effort>` = `medium`.
+ 
+ **Cara merge** (termasuk syarat CI dan bersih-bersih branch): baca berkas yang sama bagian "Cara
+ merge" dan ikuti.
+--- a/docs/alur-bersama.md
++++ b/docs/alur-bersama.md
+@@ -10,11 +10,12 @@
+ CLI terpisah, **bukan** lewat tool Agent/subagen:
+ 
+ - Lewat Bash dengan `run_in_background`, dari dalam worktree item:
+-  `cd <worktree> && env -u ANTHROPIC_API_KEY claude -p --agent scrum-kit:<agen> --permission-mode auto "<prompt>"`.
++  `cd <worktree> && env -u ANTHROPIC_API_KEY claude -p --agent scrum-kit:<agen> --model <model> --effort <effort> --permission-mode auto "<prompt>"`.
+   Prompt panjang atau berisi tanda kutip: tulis ke berkas di scratchpad, lalu
+-  `cd <worktree> && env -u ANTHROPIC_API_KEY claude -p --agent scrum-kit:<agen> --permission-mode auto < <berkas-prompt>`.
++  `cd <worktree> && env -u ANTHROPIC_API_KEY claude -p --agent scrum-kit:<agen> --model <model> --effort <effort> --permission-mode auto < <berkas-prompt>`.
+   `env -u` membuang key API dari lingkungan proses itu; bila key ada, `claude -p` menagih Anthropic
+   API, bukan langganan CLI.
++  `<model>` dan `<effort>` wajib ada pada setiap dispatch: `<model>` = nilai `model:` di frontmatter `agents/<agen>.md`, `<effort>` = `medium`.
+ - Prompt agen memuat ID item dan aturan bagian "Keluaran gate" di bawah; agen menulis laporannya ke `<dokumen.laporan>/<agen>-<id-item>.md`.
+ - Hasil agen dibaca dari keluaran perintah itu (kamu diberi tahu saat prosesnya selesai; jangan
+   polling). Laporan yang melanggar bagian "Keluaran gate" diperlakukan sama seperti agen yang belum

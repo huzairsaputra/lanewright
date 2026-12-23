@@ -1,0 +1,19 @@
+{
+ "ok": true,
+ "expected_orchestrator": [
+  "claude-haiku-5-5"
+ ],
+ "expected_roles": [
+  "claude-sonnet-5-5"
+ ],
+ "orchestrator_models": [
+  "claude-haiku-5-5"
+ ],
+ "role_models": [
+  "claude-sonnet-5-5"
+ ],
+ "unexpected_orchestrator": [],
+ "unexpected_roles": [],
+ "apiKeySource": "ANTHROPIC_API_KEY",
+ "role_sessions": 13
+}

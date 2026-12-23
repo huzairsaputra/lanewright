@@ -1,0 +1,12 @@
+sel	kondisi	mulai_utc	menit	biaya_nominal_usd	biaya_catatan	sesi_peran	sesi_menyimpang	model_menyimpang	hitungan_akhir
+pc-a-1	A	04:24	19.9	2.1177		14	5	haiku-5-5:1 opus-5-5:4	ya
+pc-b-1	B	04:44	24.2	1.4624		13	0		ya
+pc-b-2	B	05:09	25.2	1.3884		13	0		ya
+pc-a-2	A	05:35	15.4	1.9626		12	4	opus-5-5:4	ya
+pc-b-3	B	05:51	10.7	0.3791		3	0		diganti pcu-b-3
+pc-a-3	A	06:02	6.6	0.4226	harness 0.0401 + sesi peran 0.3825 (worktree di luar jalur, A19)	3	1	opus-5-5:1	diganti pcu-a-3
+pc-a-4	A	06:10	48.1	2.0932		12	4	opus-5-5:4	ya
+pc-b-4	B	06:59	7.5	0.2873		3	0		diganti pcu-b-4
+pcu-a-3	A	07:56	5.5	0.4280		3	1	opus-5-5:1	ya
+pcu-b-4	B	08:02	7.6	0.4019		3	0		ya
+pcu-b-3	B	08:11	7.5	0.3474	harness 0.0418 + sesi peran 0.3056 (worktree di luar jalur, A19)	3	0		ya

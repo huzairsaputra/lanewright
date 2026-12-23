@@ -1,0 +1,58 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 840 552" width="840" height="552" role="img" aria-label="Sesi peran per run menurut model: kondisi A menyimpang di 4 dari 4 run, kondisi B di 0 dari 4">
+<style>
+  .bg{fill:#FFFFFF} .fg{fill:#111111} .mu{fill:#6B6B6B} .ln{stroke:#E3E3E3} .mk{stroke:#111111}
+  .ok{fill:#257de0} .dev{fill:#f47230}
+  text{font-family:Inter,'Helvetica Neue',Arial,sans-serif}
+  @media (prefers-color-scheme: dark){
+    .bg{fill:#111111} .fg{fill:#F2F2F2} .mu{fill:#9A9A9A} .ln{stroke:#2C2C2C} .mk{stroke:#F2F2F2}
+    .ok{fill:#338ced} .dev{fill:#e76624}
+  }
+</style>
+<rect class="bg" width="840" height="552" rx="12"/>
+<line class="mk" x1="37.5" y1="30.5" x2="37.5" y2="48.5" stroke-width="4.5" stroke-linecap="round"/><line class="mk" x1="37.5" y1="48.5" x2="51.5" y2="48.5" stroke-width="4.5" stroke-linecap="round"/><line class="mk" x1="44.5" y1="30.5" x2="44.5" y2="42.5" stroke-width="1.5" stroke-linecap="round"/><line class="mk" x1="51.5" y1="30.5" x2="51.5" y2="42.5" stroke-width="1.5" stroke-linecap="round"/>
+<text x="76" y="52" class="fg" font-size="22" font-weight="700" text-anchor="start">Sesi peran menurut model, delapan sel yang dihitung</text>
+<text x="76" y="76" class="mu" font-size="13" font-weight="400" text-anchor="start">Percobaan penyebab, 21 Des 2026. Satu batang = satu run; satu satuan = satu sesi peran.</text>
+<rect class="ok" x="130" y="100" width="14" height="14" rx="3"/><text x="152" y="112" class="fg" font-size="13" font-weight="400" text-anchor="start">Sesuai (Sonnet 5.5)</text><rect class="dev" x="320" y="100" width="14" height="14" rx="3"/><text x="342" y="112" class="fg" font-size="13" font-weight="400" text-anchor="start">Menyimpang (Opus 5.5, Haiku 5.5)</text>
+<text x="118" y="168" class="fg" font-size="13" font-weight="400" text-anchor="end">pc-a-1  (A)</text>
+<rect class="ok" x="130" y="150" width="322" height="26" rx="4"/>
+<text x="291.0" y="168" class="fg" font-size="12" font-weight="600" text-anchor="middle">9</text>
+<rect class="dev" x="454" y="150" width="178" height="26" rx="4"/>
+<text x="543.0" y="168" class="fg" font-size="12" font-weight="600" text-anchor="middle">5</text>
+<text x="642" y="168" class="mu" font-size="12" font-weight="400" text-anchor="start">14 sesi, 5 menyimpang</text>
+<text x="118" y="208" class="fg" font-size="13" font-weight="400" text-anchor="end">pc-a-2  (A)</text>
+<rect class="ok" x="130" y="190" width="286" height="26" rx="4"/>
+<text x="273.0" y="208" class="fg" font-size="12" font-weight="600" text-anchor="middle">8</text>
+<rect class="dev" x="418" y="190" width="142" height="26" rx="4"/>
+<text x="489.0" y="208" class="fg" font-size="12" font-weight="600" text-anchor="middle">4</text>
+<text x="570" y="208" class="mu" font-size="12" font-weight="400" text-anchor="start">12 sesi, 4 menyimpang</text>
+<text x="118" y="248" class="fg" font-size="13" font-weight="400" text-anchor="end">pc-a-4  (A)</text>
+<rect class="ok" x="130" y="230" width="286" height="26" rx="4"/>
+<text x="273.0" y="248" class="fg" font-size="12" font-weight="600" text-anchor="middle">8</text>
+<rect class="dev" x="418" y="230" width="142" height="26" rx="4"/>
+<text x="489.0" y="248" class="fg" font-size="12" font-weight="600" text-anchor="middle">4</text>
+<text x="570" y="248" class="mu" font-size="12" font-weight="400" text-anchor="start">12 sesi, 4 menyimpang</text>
+<text x="118" y="288" class="fg" font-size="13" font-weight="400" text-anchor="end">pcu-a-3  (A)</text>
+<rect class="ok" x="130" y="270" width="70" height="26" rx="4"/>
+<text x="165.0" y="288" class="fg" font-size="12" font-weight="600" text-anchor="middle">2</text>
+<rect class="dev" x="202" y="270" width="34" height="26" rx="4"/>
+<text x="219.0" y="288" class="fg" font-size="12" font-weight="600" text-anchor="middle">1</text>
+<text x="246" y="288" class="mu" font-size="12" font-weight="400" text-anchor="start">3 sesi, 1 menyimpang</text>
+<text x="118" y="346" class="fg" font-size="13" font-weight="400" text-anchor="end">pc-b-1  (B)</text>
+<rect class="ok" x="130" y="328" width="466" height="26" rx="4"/>
+<text x="363.0" y="346" class="fg" font-size="12" font-weight="600" text-anchor="middle">13</text>
+<text x="606" y="346" class="mu" font-size="12" font-weight="400" text-anchor="start">13 sesi, 0 menyimpang</text>
+<text x="118" y="386" class="fg" font-size="13" font-weight="400" text-anchor="end">pc-b-2  (B)</text>
+<rect class="ok" x="130" y="368" width="466" height="26" rx="4"/>
+<text x="363.0" y="386" class="fg" font-size="12" font-weight="600" text-anchor="middle">13</text>
+<text x="606" y="386" class="mu" font-size="12" font-weight="400" text-anchor="start">13 sesi, 0 menyimpang</text>
+<text x="118" y="426" class="fg" font-size="13" font-weight="400" text-anchor="end">pcu-b-3  (B)</text>
+<rect class="ok" x="130" y="408" width="106" height="26" rx="4"/>
+<text x="183.0" y="426" class="fg" font-size="12" font-weight="600" text-anchor="middle">3</text>
+<text x="246" y="426" class="mu" font-size="12" font-weight="400" text-anchor="start">3 sesi, 0 menyimpang</text>
+<text x="118" y="466" class="fg" font-size="13" font-weight="400" text-anchor="end">pcu-b-4  (B)</text>
+<rect class="ok" x="130" y="448" width="106" height="26" rx="4"/>
+<text x="183.0" y="466" class="fg" font-size="12" font-weight="600" text-anchor="middle">3</text>
+<text x="246" y="466" class="mu" font-size="12" font-weight="400" text-anchor="start">3 sesi, 0 menyimpang</text>
+<text x="130" y="510" class="fg" font-size="13" font-weight="600" text-anchor="start">A: 4 dari 4 run menyimpang (14 dari 41 sesi).  B: 0 dari 4 run (0 dari 32 sesi).</text>
+<text x="130" y="532" class="mu" font-size="12" font-weight="400" text-anchor="start">Dua sel B berhenti setelah 3 sesi dan CI tidak berjalan; hitungan B tipis. n=4 per kondisi, deskriptif.</text>
+</svg>
